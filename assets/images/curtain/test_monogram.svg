@@ -1,0 +1,129 @@
+<svg class="monogram-svg" viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Archana and Virupaksha Monogram">
+  <defs>
+    <!-- Antique Gold Gradient -->
+    <linearGradient id="antiqueGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%"   stop-color="#FFF5CF" />
+      <stop offset="25%"  stop-color="#E8C76E" />
+      <stop offset="50%"  stop-color="#C29629" />
+      <stop offset="75%"  stop-color="#DFBA56" />
+      <stop offset="100%" stop-color="#8C6514" />
+    </linearGradient>
+
+    <!-- Hairline Gold Gradient -->
+    <linearGradient id="goldHairline" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%"   stop-color="#FFFBF0" />
+      <stop offset="50%"  stop-color="#DEB750" />
+      <stop offset="100%" stop-color="#9B7016" />
+    </linearGradient>
+
+    <!-- Soft Antique Gold Glow & Depth Filter -->
+    <filter id="monogramDepth" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#000000" flood-opacity="0.8" />
+      <feDropShadow dx="0" dy="0" stdDeviation="5" flood-color="#E8C76E" flood-opacity="0.25" />
+    </filter>
+  </defs>
+
+  <g filter="url(#monogramDepth)">
+    <!-- ORNAMENTAL FRAME (Delicate broken oval with Indian jasmine & leaf sprigs) -->
+    
+    <!-- Top & Bottom Arc Segments (0.8px fine hairline) -->
+    <!-- Top Left Arc -->
+    <path d="M 68 85 A 110 82 0 0 1 140 38" fill="none" stroke="url(#antiqueGold)" stroke-width="0.85" opacity="0.65" />
+    <!-- Top Right Arc -->
+    <path d="M 180 38 A 110 82 0 0 1 252 85" fill="none" stroke="url(#antiqueGold)" stroke-width="0.85" opacity="0.65" />
+    <!-- Bottom Right Arc -->
+    <path d="M 252 155 A 110 82 0 0 1 180 202" fill="none" stroke="url(#antiqueGold)" stroke-width="0.85" opacity="0.65" />
+    <!-- Bottom Left Arc -->
+    <path d="M 140 202 A 110 82 0 0 1 68 155" fill="none" stroke="url(#antiqueGold)" stroke-width="0.85" opacity="0.65" />
+
+    <!-- Fine Accent Dots marking the broken quadrants -->
+    <circle cx="56" cy="120" r="1.5" fill="#FFF5CF" opacity="0.85" />
+    <circle cx="50" cy="114" r="1" fill="#C29629" opacity="0.6" />
+    <circle cx="50" cy="126" r="1" fill="#C29629" opacity="0.6" />
+
+    <circle cx="264" cy="120" r="1.5" fill="#FFF5CF" opacity="0.85" />
+    <circle cx="270" cy="114" r="1" fill="#C29629" opacity="0.6" />
+    <circle cx="270" cy="126" r="1" fill="#C29629" opacity="0.6" />
+
+    <!-- TOP JASMINE MOTIF & CREST -->
+    <g transform="translate(160, 36)">
+      <!-- Tiny 5-petal Jasmine Flower (Chameli) -->
+      <circle cx="0" cy="0" r="1.8" fill="#FFF5CF" />
+      <path d="M 0 -2 C -1.5 -5, 1.5 -5, 0 -2 Z" fill="url(#antiqueGold)" />
+      <path d="M 2 -1 C 5 -2.5, 4.5 0.5, 2 -1 Z" fill="url(#antiqueGold)" />
+      <path d="M 1.5 1.5 C 4 3.5, 1.5 5, 1.5 1.5 Z" fill="url(#antiqueGold)" />
+      <path d="M -1.5 1.5 C -1.5 5, -4 3.5, -1.5 1.5 Z" fill="url(#antiqueGold)" />
+      <path d="M -2 -1 C -4.5 0.5, -5 -2.5, -2 -1 Z" fill="url(#antiqueGold)" />
+      <!-- Delicate side leaf flourishes -->
+      <path d="M -5 0 Q -12 -3 -16 1 Q -10 3 -5 0 Z" fill="url(#antiqueGold)" opacity="0.8" />
+      <path d="M 5 0 Q 12 -3 16 1 Q 10 3 5 0 Z" fill="url(#antiqueGold)" opacity="0.8" />
+      <!-- Tiny accent diamonds -->
+      <path d="M 0 -8 L 1.8 -6 L 0 -4 L -1.8 -6 Z" fill="#FFF5CF" />
+    </g>
+
+    <!-- BOTTOM JASMINE MOTIF & PENDANT -->
+    <g transform="translate(160, 204)">
+      <!-- Tiny 5-petal Jasmine Flower -->
+      <circle cx="0" cy="0" r="1.8" fill="#FFF5CF" />
+      <path d="M 0 2 C -1.5 5, 1.5 5, 0 2 Z" fill="url(#antiqueGold)" />
+      <path d="M 2 1 C 5 2.5, 4.5 -0.5, 2 1 Z" fill="url(#antiqueGold)" />
+      <path d="M 1.5 -1.5 C 4 -3.5, 1.5 -5, 1.5 -1.5 Z" fill="url(#antiqueGold)" />
+      <path d="M -1.5 -1.5 C -1.5 -5, -4 -3.5, -1.5 -1.5 Z" fill="url(#antiqueGold)" />
+      <path d="M -2 1 C -4.5 -0.5, -5 2.5, -2 1 Z" fill="url(#antiqueGold)" />
+      <!-- Side leaves -->
+      <path d="M -5 0 Q -12 3 -16 -1 Q -10 -3 -5 0 Z" fill="url(#antiqueGold)" opacity="0.8" />
+      <path d="M 5 0 Q 12 3 16 -1 Q 10 -3 5 0 Z" fill="url(#antiqueGold)" opacity="0.8" />
+      <!-- Bottom drop diamond -->
+      <path d="M 0 8 L 1.8 6 L 0 4 L -1.8 6 Z" fill="#FFF5CF" />
+    </g>
+
+    <!-- ════════════════════════════════════════════════════════════
+         INTERTWINED SERIF MONOGRAM: A + V
+         Archana + Virupaksha
+         ════════════════════════════════════════════════════════════ -->
+    <g id="letters-AV">
+      <!-- ── LETTER A (Left) ── -->
+      <!-- Left Hairline Stem & Foot -->
+      <path d="M 75 168 L 75 163 C 83 162 86 159 88 153 L 110 74 C 111 69 110 66 105 64 L 105 60 L 124 60 L 124 64 C 119 66 117 69 119 75 L 102 153 C 99 160 102 162 108 163 L 108 168 Z" 
+            fill="url(#antiqueGold)" />
+      <!-- Left Stem Serif Foot -->
+      <path d="M 68 168 L 84 168 L 84 164 L 68 164 Z" fill="url(#goldHairline)" />
+
+      <!-- Apex Serif of A -->
+      <path d="M 104 60 L 125 60 L 125 63 L 104 63 Z" fill="url(#goldHairline)" />
+
+      <!-- Right Bold Stem of A (slants down to right, width ~8.5px) -->
+      <path d="M 118 64 L 127 64 L 157 154 C 159 161 163 163 170 163 L 170 168 L 142 168 L 142 163 C 147 163 150 160 148 154 L 144 140 L 104 140 L 118 64 Z" 
+            fill="url(#antiqueGold)" />
+      <!-- Right Stem Serif Foot -->
+      <path d="M 144 168 L 170 168 L 170 164 L 144 164 Z" fill="url(#goldHairline)" />
+
+      <!-- Fine Hairline Crossbar of A -->
+      <path d="M 103 138 Q 124 135 145 138" stroke="url(#goldHairline)" stroke-width="2.2" stroke-linecap="round" fill="none" />
+
+      <!-- Delicate floral tendril curving softly from A's crossbar -->
+      <path d="M 130 136 C 140 133 146 125 142 118 C 138 112 130 119 135 123 C 138 125 142 122 140 119" 
+            fill="none" stroke="url(#goldHairline)" stroke-width="1.6" stroke-linecap="round" />
+      <circle cx="140" cy="118" r="1.8" fill="#FFF5CF" />
+
+      <!-- ── LETTER V (Right, Intertwined behind/through A) ── -->
+      <!-- Left Bold Stem of V (descends from x=142 to x=182) -->
+      <!-- Top Left Serif of V -->
+      <path d="M 135 60 L 158 60 L 158 64 L 135 64 Z" fill="url(#goldHairline)" />
+      <!-- Left Stem Body: Slips behind A's right leg, emerges at bottom point -->
+      <path d="M 139 64 C 146 65 148 68 150 76 L 176 150 C 178 157 180 161 185 164 L 185 168 L 168 168 L 168 164 C 172 160 173 156 170 148 L 150 82 C 148 74 146 66 139 64 Z" 
+            fill="url(#antiqueGold)" />
+
+      <!-- Right Hairline Stem of V (rises from vertex x=180 to x=224) -->
+      <path d="M 178 166 L 214 74 C 216 68 214 66 208 64 L 208 60 L 234 60 L 234 64 C 227 65 224 68 221 75 L 187 168 L 176 168 Z" 
+            fill="url(#antiqueGold)" />
+      <!-- Top Right Serif of V -->
+      <path d="M 210 60 L 236 60 L 236 64 L 210 64 Z" fill="url(#goldHairline)" />
+
+      <!-- Delicate leaf flourish at V's right apex -->
+      <path d="M 222 84 Q 230 80 232 86 Q 226 90 222 84 Z" fill="url(#antiqueGold)" opacity="0.85" />
+      <path d="M 227 91 Q 235 88 236 94 Q 231 97 227 91 Z" fill="url(#antiqueGold)" opacity="0.75" />
+      <circle cx="233" cy="85" r="1.4" fill="#FFF5CF" />
+    </g>
+  </g>
+</svg>

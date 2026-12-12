@@ -1,0 +1,2469 @@
+/* ============================================================
+   LUXURY WEDDING INVITATION — PREMIUM OVERRIDES
+   Loaded after style.css — overrides styling only, no layout breaks
+   ============================================================ */
+
+/* ============================================================
+   1. ENHANCED DESIGN TOKENS
+   ============================================================ */
+:root {
+  /* Extended gold palette */
+  --gold-light:     #F0D060;
+  --gold-rich:      #C9A020;
+  --gold-warm:      #E8B84B;
+  --gold-pale:      #F7E8A0;
+  --gold-deep:      #8B6914;
+
+  /* Cream / Parchment palette */
+  --cream:          #FDFAF2;
+  --parchment:      #F8F0DC;
+  --parchment-dark: #EFE0C0;
+  --ivory-warm:     #FFFDF5;
+
+  /* Premium script font */
+  --font-script:    'Great Vibes', cursive;
+  --font-serif-alt: 'EB Garamond', 'Cormorant Garamond', serif;
+
+  /* Richer shadows */
+  --shadow-gold-glow: 0 0 32px rgba(212,175,55,.22), 0 0 8px rgba(212,175,55,.14);
+  --shadow-card-lux:  0 8px 40px rgba(0,0,0,.08), 0 2px 12px rgba(212,175,55,.12);
+  --shadow-card-hover: 0 20px 60px rgba(0,0,0,.12), 0 6px 24px rgba(212,175,55,.22);
+
+  /* Section padding — more generous */
+  --section-pad: clamp(5rem, 10vh, 8rem);
+}
+
+/* ============================================================
+   2. GLOBAL BODY & BACKGROUND
+   ============================================================ */
+:root {
+  --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+body {
+  background-color: var(--cream);
+  background-image:
+    radial-gradient(ellipse 120% 80% at 10% 0%,   rgba(212,175,55,.055) 0%, transparent 55%),
+    radial-gradient(ellipse 100% 60% at 90% 100%,  rgba(212,175,55,.045) 0%, transparent 55%),
+    radial-gradient(ellipse 60%  40% at 50% 50%,   rgba(255,255,240,.6)  0%, transparent 70%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+section {
+  overflow-x: hidden;
+}
+
+/* Improved paragraph readability */
+p { line-height: 1.85; }
+
+/* Headings — richer weight */
+h2.section-title {
+  font-size: clamp(1.9rem, 4.5vw, 2.8rem);
+  letter-spacing: -.025em;
+  color: #2a1f00;
+}
+
+/* Shared section title: larger elegant divider */
+.title-divider {
+  width: 80px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold-rich), var(--gold-light), var(--gold-rich), transparent);
+  margin: var(--space-4) auto 0;
+}
+.title-divider::before,
+.title-divider::after {
+
+  .venue-name {
+    font-size: 1.9rem;
+  }
+
+  .venue-details p {
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+  content: none; /* reset any existing */
+}
+
+/* ============================================================
+   3. WEDDING HEADER — LUXURY GLASS
+   ============================================================ */
+.wedding-header {
+  padding-block: 0.85rem;
+  padding-inline: max(1rem, env(safe-area-inset-left));
+  padding-bottom: calc(0.85rem + 0.15rem + var(--safe-area-bottom) * 0.2);
+  background: linear-gradient(135deg,
+    rgba(255,253,245,.96) 0%,
+    rgba(248,240,220,.96) 100%);
+  border-bottom: 1px solid rgba(212,175,55,.25);
+  box-shadow: 0 2px 28px rgba(212,175,55,.10), 0 1px 0 rgba(255,255,255,.8) inset;
+}
+
+.wedding-header-inner {
+  gap: 4px;
+}
+
+.wedding-header-names {
+  font-size: 1.15rem;
+  letter-spacing: .6px;
+}
+
+.wedding-header-label {
+  font-size: .72rem;
+  letter-spacing: 5px;
+  color: var(--gold-rich);
+  opacity: .75;
+}
+
+/* Language switcher — premium pill */
+.language-switcher {
+  background: rgba(255,252,240,.85);
+  border: 1px solid rgba(212,175,55,.28);
+  box-shadow: 0 2px 12px rgba(212,175,55,.1);
+  padding: 4px;
+}
+
+.language-btn {
+  font-size: .75rem;
+  padding: .44rem 1.1rem;
+  font-weight: 600;
+  letter-spacing: .4px;
+}
+
+.language-btn.active {
+  background: linear-gradient(135deg, var(--gold-rich) 0%, var(--gold-warm) 55%, var(--gold-rich) 110%);
+  box-shadow: 0 2px 10px rgba(212,175,55,.35);
+}
+
+/* ============================================================
+   4. HERO SECTION — TWO-COLUMN LUXURY LAYOUT
+   ============================================================ */
+
+/* ── Section shell ── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding-top: 118px; /* actual fixed header height: names + label + switcher + padding */
+  padding-bottom: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 80% 60% at 0% 50%,  rgba(212,175,55,.07) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 50% at 100% 50%, rgba(212,175,55,.05) 0%, transparent 50%),
+    linear-gradient(170deg, var(--cream) 0%, var(--parchment) 55%, var(--ivory-warm) 100%);
+  position: relative;
+}
+
+.hero-blessing-banner {
+  width: min(100%, 760px);
+  margin: 0 auto 1rem;
+  padding: 0.85rem 1.2rem;
+  gap: 0.7rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent 0%, rgba(212,175,55,.08) 20%, rgba(212,175,55,.12) 50%, rgba(212,175,55,.08) 80%, transparent 100%);
+  border: 1px solid rgba(212,175,55,.14);
+}
+
+.hero-content {
+  width: min(100%, 1200px);
+  margin: 0 auto;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  gap: clamp(1.25rem, 2.7vw, 2.5rem);
+  padding: 0 clamp(1rem, 3vw, 2rem) 2rem;
+}
+
+.hero-photo-col {
+  padding: 0;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-portrait-frame {
+  min-height: clamp(380px, 72vh, 700px);
+  aspect-ratio: 4 / 5;
+}
+
+.hero-portrait-img {
+  object-position: center top;
+}
+
+.hero-invitation-col {
+  padding: clamp(1.2rem, 3vw, 2rem) clamp(1rem, 3vw, 2rem) 0;
+  min-width: 0;
+}
+
+.hero-title {
+  margin-bottom: 1rem;
+}
+
+.name-bride,
+.name-groom {
+  display: block;
+  margin-block: 0.3rem;
+}
+
+.name-separator {
+  margin-block: 0.35rem;
+}
+
+.hero-heart-ornament {
+  margin-bottom: 1.25rem;
+}
+
+.scratch-card-wrapper {
+  max-width: 420px;
+  margin: 0 auto 1.4rem;
+  padding-inline: 0;
+}
+
+.scratch-card-container {
+  width: min(100%, 420px);
+  height: min(58vw, 230px);
+  min-height: 200px;
+}
+
+/* ── Full-width blessing banner — first flex child after section padding ── */
+.hero-blessing-banner {
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .7rem;
+  padding: .8rem 1rem;
+  min-height: 40px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(212,175,55,.06) 20%,
+    rgba(212,175,55,.10) 50%,
+    rgba(212,175,55,.06) 80%,
+    transparent 100%);
+  border-bottom: 1px solid rgba(212,175,55,.15);
+  border-top: 1px solid rgba(212,175,55,.10);
+  text-align: center;
+}
+
+/* Ambient floating orbs (behind everything) */
+.hero-animated-background {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.hero-animated-background::before {
+  content: '';
+  position: absolute;
+  width: 500px; height: 500px;
+  top: -120px; left: -100px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212,175,55,.12) 0%, transparent 70%);
+  animation: float 12s ease-in-out infinite;
+}
+.hero-animated-background::after {
+  content: '';
+  position: absolute;
+  width: 400px; height: 400px;
+  bottom: -80px; right: -60px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212,175,55,.09) 0%, transparent 70%);
+  animation: float 14s ease-in-out infinite 4s;
+}
+
+/* ── Two-column grid wrapper ── */
+.hero-content {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  align-items: stretch;
+  gap: clamp(1.25rem, 2.7vw, 2.5rem);
+  min-height: 0; /* fills remaining flex space */
+  width: min(100%, 1200px);
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 3vw, 2rem) 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* ══════════════════════════════════════
+   LEFT COLUMN — portrait photo
+   ══════════════════════════════════════ */
+.hero-photo-col {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.hero-portrait-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: clamp(380px, 72vh, 700px);
+  aspect-ratio: 4 / 5;
+  border-radius: 30px;
+  overflow: hidden;
+  box-shadow:
+    0 12px 48px rgba(212,175,55,.28),
+    0 32px 80px rgba(0,0,0,.14),
+    0  2px  0 rgba(255,255,255,.6) inset;
+  border: 2px solid rgba(212,175,55,.32);
+}
+
+.hero-portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  border-radius: 30px;
+}
+
+/* Soft right-edge fade — very subtle, does NOT obscure the couple */
+.hero-portrait-fade-edge {
+  position: absolute;
+  inset: 0;
+  border-radius: 30px;
+  background: linear-gradient(
+    to right,
+    transparent 65%,
+    rgba(248,240,220,.18) 82%,
+    rgba(253,250,242,.38) 100%
+  );
+  pointer-events: none;
+}
+
+/* ══════════════════════════════════════
+   RIGHT COLUMN — invitation content
+   ══════════════════════════════════════ */
+.hero-invitation-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: clamp(1.2rem, 3vw, 2rem) clamp(1rem, 3vw, 2rem) 0;
+  gap: 0; /* controlled individually */
+  min-width: 0;
+}
+
+/* ── Blessing line ── */
+.hero-blessing {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .65rem;
+  margin-bottom: .85rem;
+}
+.hero-blessing-ornament {
+  color: var(--gold-warm);
+  font-size: .8rem;
+  opacity: .7;
+}
+.hero-blessing-text {
+  font-family: var(--font-serif-alt);
+  font-size: clamp(.78rem, 1.4vw, .92rem);
+  letter-spacing: 2.5px;
+  color: var(--gold-rich);
+  font-style: italic;
+}
+
+/* Thin gold divider below blessing */
+.hero-blessing-divider {
+  width: 56px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-warm), transparent);
+  margin: 0 auto .9rem;
+}
+
+/* ── Subtitle ── */
+.hero-subtitle {
+  font-size: .72rem;
+  letter-spacing: 5px;
+  color: var(--gold-rich);
+  margin-bottom: 1.1rem;
+  display: inline-block;
+  opacity: .8;
+}
+.hero-subtitle::before,
+.hero-subtitle::after {
+  content: '─';
+  opacity: .45;
+  margin-inline: .55em;
+}
+
+/* ── Couple names ── */
+.hero-title {
+  font-family: var(--font-kannada), var(--font-primary);
+  font-size: clamp(2rem, 4.5vw, 3.4rem);
+  font-weight: 900;
+  line-height: 1.28;
+  letter-spacing: 0.01em;
+  margin-bottom: 1rem;
+  text-align: center;
+  overflow: visible;
+  padding-top: .12em;
+  padding-bottom: .2em;
+  width: 100%;
+  min-height: auto;
+}
+
+.name-bride,
+.name-groom {
+  background: linear-gradient(135deg, #3a2a00 0%, var(--gold-rich) 35%, var(--gold-warm) 55%, var(--gold-rich) 80%, #3a2a00 100%);
+  background-size: 250% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 8s linear infinite;
+  display: block;
+  margin-block: .25rem;
+  line-height: 1.3;
+  padding-top: .05em;
+  padding-bottom: .02em;
+}
+
+.name-separator {
+  font-family: var(--font-kannada), var(--font-script);
+  font-size: clamp(1.35rem, 3.2vw, 2rem);
+  line-height: 1.25;
+  -webkit-text-fill-color: transparent;
+  background: linear-gradient(135deg, var(--gold-warm), var(--gold-light), var(--gold-warm));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: shimmer 6s linear infinite 1s;
+  display: block;
+  margin-block: .4rem;
+  padding-block: .15rem;
+  letter-spacing: .02em;
+}
+
+/* ── Heart ornament row ── */
+.hero-heart-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .75rem;
+  margin-bottom: 1.4rem;
+}
+.hero-heart-line {
+  display: block;
+  width: 40px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212,175,55,.55));
+}
+.hero-heart-ornament .hero-heart-line:last-child {
+  background: linear-gradient(90deg, rgba(212,175,55,.55), transparent);
+}
+.hero-heart-icon {
+  font-size: 1rem;
+  color: var(--gold-warm);
+  animation: pulse 2.5s ease-in-out infinite;
+  display: block;
+  line-height: 1;
+}
+
+/* ── Scratch card — narrower in right column ── */
+.scratch-card-wrapper {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto 1.4rem;
+  padding-inline: 0;
+}
+
+.scratch-card-container {
+  width: min(100%, 420px);
+  height: min(58vw, 230px);
+  min-height: 200px;
+  border-radius: 20px;
+  border: none;
+  outline: 2px solid rgba(212,175,55,.45);
+  outline-offset: 3px;
+  box-shadow:
+    0 0 0 1px rgba(255,250,180,.55),
+    0 0 0 4px rgba(212,175,55,.16),
+    0 8px 28px rgba(212,175,55,.28),
+    0 18px 48px rgba(0,0,0,.13);
+  background: radial-gradient(ellipse at 55% 35%, #FFFFF8 0%, #FAF4E1 55%, #EFE3C4 100%);
+}
+.scratch-card-container > canvas,
+.scratch-card-container > .scratch-revealed-content,
+.scratch-card-container > .scratch-hand-hint {
+  border-radius: 20px;
+}
+
+/* ── CTA button ── */
+.btn-open-invitation {
+  padding: 1rem 2.6rem;
+  font-size: .98rem;
+  font-weight: 700;
+  letter-spacing: .07em;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, var(--gold-rich) 0%, var(--gold-warm) 48%, var(--gold-rich) 110%);
+  background-size: 200% auto;
+  color: #fff;
+  box-shadow:
+    0 4px 22px rgba(212,175,55,.42),
+    0 1px 0 rgba(255,255,255,.22) inset;
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform .35s cubic-bezier(.34,1.56,.64,1),
+    box-shadow .35s ease,
+    background-position .6s ease;
+  margin-bottom: 1.2rem;
+}
+.btn-open-invitation::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.28) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform .55s ease;
+}
+.btn-open-invitation:hover::after { transform: translateX(120%); }
+.btn-open-invitation:hover {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 10px 36px rgba(212,175,55,.58), 0 2px 0 rgba(255,255,255,.25) inset;
+  background-position: right center;
+}
+.btn-open-invitation:active {
+  transform: translateY(-1px) scale(.98);
+  box-shadow: 0 3px 14px rgba(212,175,55,.35);
+}
+
+/* ── Bottom decorative rule ── */
+.hero-bottom-rule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .7rem;
+  margin-top: 1.9rem;
+  margin-bottom: .35rem;
+  padding-top: .2rem;
+}
+.hero-bottom-rule-line {
+  display: block;
+  width: 36px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212,175,55,.4));
+}
+.hero-bottom-rule:last-child .hero-bottom-rule-line {
+  background: linear-gradient(90deg, rgba(212,175,55,.4), transparent);
+}
+.hero-bottom-rule-dot {
+  font-size: .5rem;
+  color: var(--gold-warm);
+  opacity: .6;
+  letter-spacing: 0;
+}
+
+/* ── Scroll indicator (sits below grid, full-width) ── */
+.scroll-indicator {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(0.75rem, 2vw, 1.3rem);
+  transform: translateX(-50%);
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+  padding: .9rem 1rem 1.8rem;
+  gap: 0;
+}
+.scroll-indicator p {
+  width: min(100%, 320px);
+  max-width: min(95vw, 320px);
+  color: var(--gold-rich);
+  opacity: .6;
+  letter-spacing: 3px;
+  font-size: .7rem;
+  text-align: center;
+  line-height: 1.6;
+  margin: 0;
+  padding-top: 0.2rem;
+  padding-bottom: 0;
+  transform: translateY(-0.25rem);
+}
+
+/* Custom Scroll Divider */
+.scroll-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 18px; /* 16px–20px spacing */
+  pointer-events: none;
+}
+
+.sd-line {
+  height: 1px;
+  width: 45px;
+  background: var(--gold-rich);
+  opacity: 0.5;
+}
+
+.sd-diamond {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background-color: var(--gold-rich);
+  opacity: 0.6;
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+/* ══════════════════════════════════════
+   RESPONSIVE — MOBILE (single column)
+   ══════════════════════════════════════ */
+@media (max-width: 860px) {
+  .hero {
+    padding-top: 136px;
+  }
+
+  .hero-content {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    min-height: unset;
+    margin-top: 0;
+    padding-bottom: 2rem;
+  }
+
+  /* Blessing banner on mobile — adjust top offset for smaller header */
+  .hero-blessing-banner {
+    padding: .65rem 1rem;
+  }
+
+  /* Photo goes first on mobile */
+  .hero-photo-col {
+    order: 1;
+    padding: 1.2rem 1.2rem 0;
+  }
+
+  .hero-portrait-frame {
+    min-height: clamp(280px, 55vw, 480px);
+    border-radius: 22px;
+  }
+  .hero-portrait-img { border-radius: 22px; }
+
+  /* Fade edge on mobile — bottom only, very gentle */
+  .hero-portrait-fade-edge {
+    background: linear-gradient(
+      to bottom,
+      transparent 80%,
+      rgba(253,250,242,.25) 100%
+    );
+  }
+
+  /* Content below photo */
+  .hero-invitation-col {
+    order: 2;
+    padding: 1.4rem 1.2rem 2.5rem;
+    min-height: unset;
+  }
+
+  .hero-title {
+    font-size: clamp(1.8rem, 7vw, 2.8rem);
+    line-height: 1.3;
+    overflow: visible;
+    padding-top: .16em;
+    padding-bottom: .28rem;
+  }
+  .name-bride, .name-groom {
+    margin-block: .35rem;
+    line-height: 1.32;
+    padding-top: .06em;
+  }
+  .name-separator {
+    font-size: clamp(1.35rem, 5vw, 1.9rem);
+    margin-block: .45rem;
+    padding-block: .16rem;
+  }
+
+  .scratch-card-wrapper { max-width: 100%; }
+}
+
+@media (max-width: 480px) {
+  .scroll-indicator {
+    bottom: clamp(1.3rem, 3.5vw, 2rem);
+    padding: 0 .95rem .9rem;
+  }
+
+  .scroll-indicator p {
+    transform: translateY(0);
+    letter-spacing: 2px;
+  }
+
+  .hero-blessing-banner { font-size: .8rem; padding: .45rem .8rem; }
+  .hero-photo-col { padding: .3rem .35rem 0; }
+  .hero-portrait-frame { min-height: clamp(220px, 58vw, 360px); border-radius: 16px; }
+  .hero-portrait-img { border-radius: 16px; }
+  .hero-invitation-col { padding: .7rem .6rem 1.05rem; }
+  .hero-title {
+    font-size: clamp(1.55rem, 8vw, 2.2rem);
+    line-height: 1.5;
+    overflow: visible;
+    padding-top: .38em;
+    padding-bottom: .1rem;
+  }
+  .name-bride, .name-groom {
+    margin-block: .3rem;
+    line-height: 1.5;
+    padding-top: .22em;
+    overflow: visible;
+  }
+  .name-separator {
+    font-size: clamp(1.25rem, 5.8vw, 1.7rem);
+    margin-block: .35rem;
+    padding-block: .12rem;
+  }
+  .hero-heart-ornament { display: none; }
+  .btn-open-invitation { padding: .9rem 1.8rem; font-size: .88rem; }
+  .scratch-card-wrapper { max-width: 100%; margin-bottom: .95rem; }
+  .hero-bottom-rule { margin-top: 1rem; margin-bottom: .1rem; }
+  .hero-bottom-rule-line { width: 28px; }
+  .hero-bottom-rule-dot { font-size: .42rem; }
+
+  .section-title-wrapper { margin-bottom: 1.5rem; }
+  .welcome .section-title-wrapper { margin-bottom: 1.75rem; }
+  .couple-quote-header { margin-bottom: 1.5rem; }
+  .couple-grid { margin-top: 1rem; gap: var(--space-6); }
+  .couple-divider { margin: 1.1rem 0; gap: .85rem; }
+  .divider-floral-container { gap: .85rem; }
+  .divider-line { max-width: 24px; }
+  .divider-ampersand { font-size: 1.05rem; }
+  .family-grid { margin-top: 1rem; gap: var(--space-6); }
+  .family-header { margin-bottom: var(--space-4); }
+  .family-title { margin-bottom: var(--space-3); }
+  .couple-name {
+    line-height: 1.76;
+    padding-top: .42em;
+    margin-top: 1rem;
+    margin-bottom: var(--space-2);
+  }
+
+  :root {
+    --section-pad: clamp(2.25rem, 5.5vw, 3rem);
+  }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+  .hero-content {
+    gap: .5rem;
+  }
+
+  .hero-invitation-col {
+    padding-bottom: 1.1rem;
+  }
+
+  .hero-title {
+    line-height: 1.38;
+    padding-top: .22em;
+    padding-bottom: .1rem;
+    overflow: visible;
+  }
+
+  .name-bride,
+  .name-groom {
+    line-height: 1.38;
+    padding-top: .1em;
+    overflow: visible;
+  }
+
+  .name-separator {
+    margin-block: .32rem;
+    padding-block: .12rem;
+  }
+
+  .hero-heart-ornament {
+    display: none;
+  }
+
+  .couple-card {
+    padding-top: 2.3rem;
+    overflow: visible;
+  }
+
+  .couple-name {
+    line-height: 1.68;
+    padding-top: .34em;
+    margin-top: 1rem;
+    margin-bottom: var(--space-2);
+  }
+
+  .couple-divider {
+    margin: .15rem 0;
+    gap: .08rem;
+  }
+
+  .divider-floral-container {
+    gap: .2rem;
+  }
+
+  .venue-name {
+    font-size: 1.9rem;
+  }
+
+  .venue-details p {
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+
+  .scratch-card-wrapper {
+    margin-bottom: 1rem;
+  }
+
+  .hero-bottom-rule {
+    margin-top: 1.2rem;
+  }
+
+  .scroll-indicator {
+    padding: .55rem 1rem 1rem;
+  }
+
+  .scroll-indicator p {
+    padding-top: 0;
+  }
+
+  .section-title-wrapper {
+    margin-bottom: 1.75rem;
+  }
+
+  .welcome .section-title-wrapper {
+    margin-bottom: 2rem;
+  }
+
+  .couple-quote-header {
+    margin-bottom: 1.75rem;
+  }
+
+  .couple-grid {
+    margin-top: 1.2rem;
+    gap: var(--space-6);
+  }
+
+  .couple-divider {
+    margin: 1.25rem 0;
+  }
+
+  .family-grid {
+    margin-top: 1.25rem;
+  }
+
+  .family-header {
+    margin-bottom: var(--space-5);
+  }
+
+  :root {
+    --section-pad: clamp(2.75rem, 6vw, 4rem);
+  }
+}
+
+
+/* ============================================================
+   5. WELCOME SECTION — PREMIUM INVITATION CARDS
+   ============================================================ */
+.welcome {
+  background: linear-gradient(175deg, var(--ivory-warm) 0%, var(--parchment) 55%, var(--cream) 100%);
+  padding-block: var(--section-pad);
+}
+.welcome .section-title-wrapper { margin-bottom: 3.5rem; }
+
+.welcome-card {
+  background: linear-gradient(160deg, #ffffff 0%, var(--ivory-warm) 100%);
+  border: 1px solid rgba(212,175,55,.18);
+  border-radius: 20px;
+  box-shadow: var(--shadow-card-lux);
+  padding: clamp(2rem, 4vw, 2.8rem);
+  position: relative;
+  overflow: hidden;
+  transition: transform .5s cubic-bezier(.34,1.56,.64,1), box-shadow .5s ease;
+}
+.welcome-card::before {
+  content: '✿';
+  position: absolute;
+  font-size: 4.5rem;
+  color: var(--gold-warm);
+  opacity: .06;
+  top: -10px; left: 4px;
+  line-height: 1;
+  pointer-events: none;
+}
+.welcome-card::after {
+  content: '✿';
+  position: absolute;
+  font-size: 4.5rem;
+  color: var(--gold-warm);
+  opacity: .06;
+  bottom: -10px; right: 4px;
+  line-height: 1;
+  pointer-events: none;
+  transform: rotate(180deg);
+}
+.welcome-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-card-hover);
+}
+.welcome-card-image-wrapper {
+  border-radius: 14px;
+  border: 2px solid rgba(212,175,55,.22);
+  box-shadow: 0 4px 16px rgba(212,175,55,.14), 0 1px 0 rgba(255,255,255,.8) inset;
+  overflow: hidden;
+  position: relative;
+  margin-bottom: var(--space-6);
+}
+.welcome-card-image-wrapper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  box-shadow: 0 0 0 1px rgba(212,175,55,.12) inset;
+  pointer-events: none;
+}
+.welcome-card-left .welcome-card-image-wrapper,
+.welcome-card-right .welcome-card-image-wrapper {
+  aspect-ratio: auto;
+  padding: 5px;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #FFFDF7 0%, #F8EBC7 52%, #FFFDF5 100%);
+  border: 1.5px solid rgba(201, 160, 32, 0.44);
+  box-shadow:
+    0 12px 30px rgba(45, 25, 5, 0.10),
+    0 4px 16px rgba(201, 160, 32, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+.welcome-card-left .welcome-card-image-wrapper::after,
+.welcome-card-right .welcome-card-image-wrapper::after {
+  border-radius: 16px;
+  box-shadow: 0 0 0 1px rgba(201, 160, 32, 0.18) inset;
+}
+.welcome-card-left .welcome-card-image,
+.welcome-card-right .welcome-card-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10.5;
+  object-fit: cover;
+  object-position: 50% 25%;
+  border-radius: 11px;
+}
+.welcome-card-left .welcome-card-image-wrapper {
+  padding: 0;
+  border: 5px solid #FAF0D4;
+  box-shadow:
+    0 0 0 1.5px rgba(201, 160, 32, 0.44),
+    0 12px 30px rgba(45, 25, 5, 0.10),
+    0 4px 16px rgba(201, 160, 32, 0.22);
+}
+.welcome-card-left .welcome-card-image-wrapper::after {
+  border-radius: 11px;
+}
+.welcome-card-left .welcome-card-image {
+  object-position: 50% 62%;
+  transform: translateX(-3%) scale(1.08);
+}
+.welcome-card-left:hover .welcome-card-image {
+  transform: translateX(-3%) scale(1.12);
+}
+.welcome-card h3 {
+  font-size: clamp(1.25rem, 3vw, 1.5rem);
+  color: var(--gold-rich);
+  letter-spacing: .02em;
+  margin-bottom: var(--space-4);
+}
+.welcome-card p {
+  color: #5a4e38;
+  line-height: 1.9;
+  font-size: clamp(.9rem, 1.8vw, 1rem);
+}
+.decorative-line-top {
+  width: 2px; height: 60px;
+  background: linear-gradient(to bottom, transparent, rgba(212,175,55,.7));
+  margin-block: var(--space-2);
+}
+.decorative-line-bottom {
+  width: 2px; height: 60px;
+  background: linear-gradient(to bottom, rgba(212,175,55,.7), transparent);
+  margin-block: var(--space-2);
+}
+
+/* ============================================================
+   6. COUPLE SECTION — PREMIUM PORTRAIT CARDS
+   ============================================================ */
+.couple {
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 40%, rgba(212,175,55,.06) 0%, transparent 55%),
+    radial-gradient(ellipse 70% 50% at 80% 60%, rgba(212,175,55,.05) 0%, transparent 50%),
+    linear-gradient(165deg, var(--parchment) 0%, var(--ivory-warm) 55%, var(--cream) 100%);
+  padding-block: var(--section-pad);
+}
+.couple-romantic-quote {
+  font-size: clamp(1.3rem, 3.5vw, 1.85rem);
+  font-family: var(--font-serif-alt);
+  color: var(--gold-rich);
+  opacity: 1;
+  letter-spacing: .02em;
+  line-height: 1.65;
+  font-style: italic;
+  position: relative;
+  padding-inline: 2rem;
+}
+.couple-romantic-quote::before {
+  content: '\201C';
+  position: absolute;
+  left: 0; top: -.15em;
+  font-size: 3rem;
+  color: var(--gold-warm);
+  opacity: .4;
+  font-family: Georgia, serif;
+  line-height: 1;
+}
+/* ============================================================
+   ROYAL CLOUD PORTRAIT PRESENTATION
+   ============================================================ */
+
+/* Seamless Card Containers (No Box Borders, No Circles, No Rectangles) */
+.couple-card {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: clamp(0.5rem, 2vw, 1.5rem) !important;
+  position: relative;
+  text-align: center;
+  overflow: visible !important;
+}
+
+.couple-card::before,
+.couple-card::after {
+  display: none !important;
+}
+
+.couple-card:hover {
+  transform: translateY(-4px) !important;
+  box-shadow: none !important;
+}
+
+/* Portrait Wrapper with Golden Spotlight Halo & Subtle Floral Line Art */
+.couple-photo-wrapper {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  width: clamp(235px, 31vw, 345px);
+  height: clamp(300px, 39vw, 440px);
+  margin: 0 auto 1.2rem;
+  z-index: 1;
+}
+
+/* Warm Golden Atmospheric Glow & Thin Decorative Orbit Lines behind Person */
+.couple-photo-wrapper::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -52%);
+  width: 145%;
+  height: 125%;
+  border-radius: 50%;
+  background:
+    /* Radial Spotlight Glow */
+    radial-gradient(circle at 50% 42%, rgba(212, 175, 55, 0.24) 0%, rgba(248, 240, 220, 0.14) 45%, transparent 70%),
+    /* Thin Gold Decorative Orbits & Leaf Line Art SVG */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400' fill='none'%3E%3Cg stroke='%23d4af37' stroke-width='0.75' opacity='0.3'%3E%3Cellipse cx='200' cy='200' rx='160' ry='170' stroke-dasharray='4 3'/%3E%3Cpath d='M60 220 C 40 170, 70 120, 100 80 M75 160 C 40 140, 30 110, 50 90 M90 120 C 60 90, 70 60, 95 50'/%3E%3Cpath d='M340 220 C 360 170, 330 120, 300 80 M325 160 C 360 140, 370 110, 350 90 M310 120 C 340 90, 330 60, 305 50'/%3E%3Ccircle cx='50' cy='90' r='2' fill='%23d4af37'/%3E%3Ccircle cx='350' cy='90' r='2' fill='%23d4af37'/%3E%3Ccircle cx='95' cy='50' r='2' fill='%23d4af37'/%3E%3Ccircle cx='305' cy='50' r='2' fill='%23d4af37'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  pointer-events: none;
+  z-index: -1;
+  animation: haloGlowPulse 6s ease-in-out infinite alternate;
+}
+
+@keyframes haloGlowPulse {
+  0% { opacity: 0.85; transform: translate(-50%, -52%) scale(0.98); }
+  100% { opacity: 1; transform: translate(-50%, -52%) scale(1.03); }
+}
+
+/* Portrait Frame Container: No border, Masked for Cloud Dissolve */
+.couple-photo-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  overflow: visible;
+  animation: none !important;
+}
+
+/* Remove former borders & crown pseudo-elements */
+.couple-photo-frame::before {
+  display: none !important;
+}
+
+/* Multi-Layer Puffy Cloud Mist overlay at bottom of photograph */
+.couple-photo-frame::after {
+  content: '';
+  position: absolute;
+  bottom: -15px;
+  left: -25%;
+  right: -25%;
+  height: 120px;
+  pointer-events: none;
+  z-index: 5;
+  background:
+    /* Central puffy cloud dome */
+    radial-gradient(ellipse 65% 70% at 50% 100%, #FFFDF5 45%, rgba(255, 253, 245, 0.88) 75%, transparent 100%),
+    /* Left puffy cloud */
+    radial-gradient(ellipse 55% 60% at 20% 95%, #FFFDF5 40%, rgba(255, 253, 245, 0.8) 75%, transparent 100%),
+    /* Right puffy cloud */
+    radial-gradient(ellipse 55% 60% at 80% 95%, #FFFDF5 40%, rgba(255, 253, 245, 0.8) 75%, transparent 100%),
+    /* Golden mist glow tint */
+    radial-gradient(ellipse 80% 40% at 50% 100%, rgba(212, 175, 55, 0.16) 0%, transparent 80%);
+  filter: blur(5px);
+  animation: cloudMistDrift 10s ease-in-out infinite alternate;
+}
+
+@keyframes cloudMistDrift {
+  0% { transform: translateY(0) scaleX(1); }
+  100% { transform: translateY(-4px) scaleX(1.04); }
+}
+
+/* Floating Gold Particles */
+.photo-sparkle {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background: #d4af37;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0.6;
+  box-shadow: 0 0 6px rgba(212, 175, 55, 0.9), 0 0 10px rgba(255, 223, 120, 0.6);
+  animation: goldParticleFloat 5s ease-in-out infinite alternate;
+}
+
+.sparkle-1 { top: 12%; left: 8%; animation-delay: 0s; }
+.sparkle-2 { top: 20%; right: 10%; animation-delay: 1.2s; }
+.sparkle-3 { top: 50%; left: 5%; animation-delay: 2.5s; }
+.sparkle-4 { top: 58%; right: 8%; animation-delay: 3.8s; }
+
+@keyframes goldParticleFloat {
+  0% { transform: translateY(0) scale(0.8); opacity: 0.3; }
+  100% { transform: translateY(-14px) scale(1.2); opacity: 0.85; }
+}
+
+/* Name Typography & Luxury Gold Divider Ornament (──── ✦ ────) */
+.couple-name {
+  position: relative;
+  font-family: var(--font-kannada), var(--font-primary), serif;
+  font-size: clamp(1.5rem, 4.5vw, 2.1rem);
+  font-weight: 700;
+  text-align: center;
+  background: linear-gradient(135deg, #b8860b 0%, #d4af37 45%, #996515 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-top: 0.8rem;
+  margin-bottom: 0;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+/* Decorative Gold Ornament above Name (──── ✦ ────) */
+.couple-name::before {
+  content: '';
+  display: block;
+  width: 140px;
+  height: 12px;
+  margin: 0 auto 0.6rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 12' fill='none'%3E%3Cpath d='M0 6 L55 6 M85 6 L140 6' stroke='%23d4af37' stroke-width='1' opacity='0.6'/%3E%3Cpolygon points='70,1 74,6 70,11 66,6' fill='%23d4af37'/%3E%3Ccircle cx='60' cy='6' r='1.5' fill='%23d4af37'/%3E%3Ccircle cx='80' cy='6' r='1.5' fill='%23d4af37'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+/* Hide all quotes & extra descriptions */
+.couple-quote {
+  display: none !important;
+}
+.couple-name {
+  font-size: clamp(1.6rem, 4.5vw, 2.1rem);
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--gold-rich) 0%, var(--gold-warm) 50%, var(--gold-rich) 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 7s linear infinite;
+  margin-block: var(--space-6) var(--space-3);
+}
+.couple-quote {
+  font-family: var(--font-serif-alt);
+  font-style: italic;
+  font-size: clamp(1rem, 2.2vw, 1.2rem);
+  color: #6a5c40;
+  opacity: 1;
+  line-height: 1.75;
+}
+.divider-ampersand {
+  font-family: var(--font-primary), var(--font-serif-alt), serif;
+  font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+  color: var(--gold-warm);
+  opacity: 0.85;
+  margin-inline: 0.4rem;
+  display: inline-block;
+  transform: translateY(-1px);
+  animation: float 4s ease-in-out infinite;
+}
+
+.divider-ornament {
+  width: 4px;
+  height: 4px;
+  background: var(--gold-warm);
+  border-radius: 50%;
+  opacity: 0.75;
+  display: inline-block;
+}
+.petal {
+  width: 10px; height: 14px;
+  background: var(--gold-warm);
+  border-radius: 50% 50% 50% 0;
+  opacity: .22;
+}
+
+/* ============================================================
+   7. COUNTDOWN SECTION — LUXURY GOLD BOXES
+   ============================================================ */
+.countdown {
+  background:
+    radial-gradient(ellipse 100% 70% at 50% 0%, rgba(212,175,55,.09) 0%, transparent 60%),
+    linear-gradient(175deg, var(--cream) 0%, var(--parchment) 55%, var(--ivory-warm) 100%);
+  padding-block: var(--section-pad);
+}
+.countdown-timer { margin-top: 3rem; gap: var(--space-4); }
+.countdown-box {
+  min-width: 120px; width: 120px;
+  border-radius: 20px;
+  background: linear-gradient(160deg, var(--gold-warm) 0%, var(--gold-rich) 55%, var(--gold-deep) 100%);
+  box-shadow:
+    0 8px 30px rgba(212,175,55,.45),
+    0 2px 8px rgba(0,0,0,.1),
+    0 1px 0 rgba(255,255,255,.2) inset;
+  padding: 1.6rem 1.2rem;
+  border: 1px solid rgba(255,240,150,.2);
+  transition: transform .35s cubic-bezier(.34,1.56,.64,1), box-shadow .35s ease;
+}
+.countdown-box:hover {
+  transform: translateY(-6px) scale(1.05);
+  box-shadow: 0 16px 48px rgba(212,175,55,.62), 0 4px 12px rgba(0,0,0,.12);
+}
+.countdown-number {
+  font-size: clamp(2.2rem, 5vw, 3rem);
+  font-weight: 900;
+  letter-spacing: -.03em;
+  text-shadow: 0 2px 8px rgba(0,0,0,.2);
+}
+.countdown-label { font-size: .68rem; letter-spacing: 2.5px; margin-top: .5rem; }
+.countdown-separator { font-size: 2rem; color: var(--gold-warm); animation: pulse 1.4s ease-in-out infinite; opacity: .7; }
+
+/* ============================================================
+   8. EVENTS SECTION — SINGLE ROYAL WEDDING-DATE SHOWCASE
+   ============================================================ */
+.events {
+  background:
+    radial-gradient(ellipse 90% 60% at 50% 45%, rgba(212, 175, 55, 0.08) 0%, transparent 68%),
+    linear-gradient(170deg, var(--parchment) 0%, var(--cream) 55%, var(--ivory-warm) 100%);
+  padding-block: var(--section-pad);
+}
+
+.events .events-heading-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: clamp(2.4rem, 5vw, 3.6rem);
+}
+
+.events-heading-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.65rem, 2.2vw, 1.35rem);
+  max-width: 100%;
+  padding-inline: 0.25rem;
+}
+
+.events-heading-ornament {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  pointer-events: none;
+}
+
+.events-vine-svg {
+  width: clamp(36px, 7.5vw, 72px);
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 1px 2px rgba(139, 105, 20, 0.16));
+}
+
+h2.section-title.events-royal-title {
+  margin: 0;
+  padding: 0.12em 0.06em;
+  display: inline-block;
+  overflow: visible;
+  font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(1.55rem, 3.8vw, 2.45rem);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.25;
+  color: #7A5515;
+  background: linear-gradient(160deg, #6B4A0E 0%, #B58A2D 28%, #E4C46A 50%, #A97D1F 74%, #6E4C10 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 4px rgba(95, 65, 12, 0.14));
+}
+
+html[data-language="kn"] h2.section-title.events-royal-title,
+html:lang(kn) h2.section-title.events-royal-title {
+  font-family: var(--font-kannada), var(--font-primary);
+  font-weight: 700;
+  font-size: clamp(1.85rem, 4.4vw, 2.75rem);
+  letter-spacing: 0.02em;
+  text-transform: none;
+  line-height: 1.48;
+  padding: 0.18em 0.08em;
+}
+
+.events-royal-divider {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin-top: clamp(0.45rem, 1.4vw, 0.85rem);
+  pointer-events: none;
+}
+
+.events-royal-divider-svg {
+  width: clamp(120px, 32vw, 180px);
+  height: 16px;
+  display: block;
+  filter: drop-shadow(0 1px 2px rgba(139, 105, 20, 0.14));
+}
+
+.wedding-date-showcase {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.wedding-date-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: clamp(2.5rem, 5.5vw, 3.8rem) clamp(1.75rem, 5vw, 3.5rem);
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 45%, #FFFDF8 0%, #FAF3E0 65%, #F2E4C2 100%);
+  border: 1px solid rgba(201, 160, 32, 0.42);
+  border-radius: 24px;
+  box-shadow:
+    0 16px 48px rgba(45, 25, 5, 0.08),
+    0 4px 16px rgba(201, 160, 32, 0.14),
+    inset 0 0 28px rgba(201, 160, 32, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  overflow: hidden;
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.45s ease;
+}
+
+.wedding-date-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent 5%, var(--gold-rich) 25%, var(--gold-light) 50%, var(--gold-rich) 75%, transparent 95%);
+  pointer-events: none;
+}
+
+.wedding-date-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent 5%, var(--gold-rich) 25%, var(--gold-light) 50%, var(--gold-rich) 75%, transparent 95%);
+  pointer-events: none;
+}
+
+.wedding-date-card:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 24px 60px rgba(45, 25, 5, 0.11),
+    0 8px 24px rgba(201, 160, 32, 0.22),
+    inset 0 0 28px rgba(201, 160, 32, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.wedding-date-inner-frame {
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(201, 160, 32, 0.26);
+  border-radius: 16px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.wedding-date-inner-frame::before,
+.wedding-date-inner-frame::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: rgba(184, 137, 42, 0.5);
+  border-style: solid;
+  pointer-events: none;
+}
+
+.wedding-date-inner-frame::before {
+  top: 5px;
+  left: 5px;
+  border-width: 1px 0 0 1px;
+}
+
+.wedding-date-inner-frame::after {
+  bottom: 5px;
+  right: 5px;
+  border-width: 0 1px 1px 0;
+}
+
+.wedding-date-ornament {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-bottom: clamp(1rem, 2.5vw, 1.4rem);
+  pointer-events: none;
+}
+
+.wedding-date-ornament-bottom {
+  margin-bottom: 0;
+  margin-top: clamp(1.25rem, 3vw, 1.75rem);
+}
+
+.wedding-date-ornament-svg {
+  width: clamp(130px, 34vw, 180px);
+  height: 16px;
+  display: block;
+  filter: drop-shadow(0 1px 2px rgba(140, 106, 36, 0.16));
+}
+
+.wedding-event-label {
+  position: relative;
+  z-index: 2;
+  font-family: var(--font-serif-alt);
+  font-weight: 600;
+  font-size: clamp(0.95rem, 2.2vw, 1.15rem);
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+  margin: 0 0 clamp(0.65rem, 1.6vw, 0.9rem);
+  padding-left: 0.26em;
+  line-height: 1.4;
+}
+
+.wedding-event-day {
+  position: relative;
+  z-index: 2;
+  font-family: var(--font-elegant);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(1.2rem, 2.8vw, 1.5rem);
+  letter-spacing: 0.06em;
+  color: #6b5328;
+  margin: 0 0 clamp(0.35rem, 1vw, 0.5rem);
+  line-height: 1.4;
+}
+
+.wedding-event-date {
+  position: relative;
+  z-index: 2;
+  font-family: var(--font-primary);
+  font-weight: 700;
+  font-size: clamp(1.75rem, 4.8vw, 2.95rem);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: #734f12;
+  background: linear-gradient(160deg, #61420b 0%, #a87f1e 35%, #d4af37 52%, #9a7116 74%, #68470d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 4px rgba(95, 65, 12, 0.14));
+  margin: 0.1rem 0;
+  padding-block: 0.08em;
+}
+
+.wedding-date-rule {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  width: min(72%, 260px);
+  margin: clamp(1rem, 2.6vw, 1.45rem) auto;
+}
+
+.wedding-date-rule-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(184, 137, 42, 0.55), transparent);
+}
+
+.wedding-date-rule-diamond {
+  font-size: 0.65rem;
+  color: var(--gold-rich);
+  line-height: 1;
+}
+
+.wedding-event-time-block {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.65rem, 1.8vw, 0.9rem) clamp(1.4rem, 4vw, 2.25rem);
+  border-radius: 9999px;
+  background: linear-gradient(135deg, rgba(255, 253, 245, 0.96) 0%, rgba(247, 232, 160, 0.28) 100%);
+  border: 1px solid rgba(201, 160, 32, 0.48);
+  box-shadow:
+    0 6px 20px rgba(201, 160, 32, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.wedding-event-time {
+  font-family: var(--font-primary);
+  font-weight: 700;
+  font-size: clamp(1.12rem, 2.8vw, 1.55rem);
+  letter-spacing: 0.03em;
+  color: #5c3e0b;
+  line-height: 1.4;
+}
+
+/* Kannada typography refinements for Wedding Events */
+html[data-language="kn"] .wedding-event-label,
+html:lang(kn) .wedding-event-label {
+  font-family: var(--font-kannada), var(--font-primary);
+  font-size: clamp(1.05rem, 2.4vw, 1.25rem);
+  letter-spacing: 0.02em;
+  text-transform: none;
+  padding-left: 0;
+  line-height: 1.55;
+}
+
+html[data-language="kn"] .wedding-event-day,
+html:lang(kn) .wedding-event-day {
+  font-family: var(--font-kannada), var(--font-elegant);
+  font-style: normal;
+  font-size: clamp(1.15rem, 2.6vw, 1.4rem);
+  letter-spacing: 0.01em;
+  line-height: 1.55;
+}
+
+html[data-language="kn"] .wedding-event-date,
+html:lang(kn) .wedding-event-date {
+  font-family: var(--font-kannada), var(--font-primary);
+  font-size: clamp(1.65rem, 4.4vw, 2.55rem);
+  letter-spacing: 0;
+  line-height: 1.45;
+  padding-block: 0.14em;
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  -webkit-text-fill-color: #734f12;
+  color: #734f12;
+}
+
+html[data-language="kn"] .wedding-event-time,
+html:lang(kn) .wedding-event-time {
+  font-family: var(--font-kannada), var(--font-primary);
+  font-size: clamp(1.08rem, 2.5vw, 1.42rem);
+  letter-spacing: 0.01em;
+  line-height: 1.55;
+}
+
+@media (max-width: 520px) {
+  .events .events-heading-wrapper {
+    margin-bottom: 2.15rem;
+  }
+
+  .events-heading-row {
+    gap: 0.5rem;
+  }
+
+  .events-vine-svg {
+    width: clamp(26px, 7.5vw, 42px);
+  }
+
+  h2.section-title.events-royal-title {
+    font-size: clamp(1.08rem, 4.3vw, 1.45rem);
+    letter-spacing: 0.09em;
+  }
+
+  html[data-language="kn"] h2.section-title.events-royal-title,
+  html:lang(kn) h2.section-title.events-royal-title {
+    font-size: clamp(1.5rem, 6.2vw, 1.95rem);
+    letter-spacing: 0.02em;
+  }
+
+  .events-royal-divider-svg {
+    width: clamp(110px, 38vw, 150px);
+  }
+
+  .wedding-date-card {
+    padding: 2.1rem 1.25rem;
+    border-radius: 20px;
+  }
+
+  .wedding-date-inner-frame {
+    inset: 8px;
+    border-radius: 13px;
+  }
+
+  .wedding-event-date {
+    font-size: clamp(1.5rem, 7vw, 2.05rem);
+  }
+
+  html[data-language="kn"] .wedding-event-date,
+  html:lang(kn) .wedding-event-date {
+    font-size: clamp(1.42rem, 6.4vw, 1.95rem);
+  }
+
+  .wedding-event-time-block {
+    padding: 0.6rem 1.25rem;
+    max-width: 100%;
+  }
+
+  .wedding-event-time {
+    font-size: clamp(1rem, 4.4vw, 1.25rem);
+  }
+}
+
+/* ============================================================
+   9. VENUE SECTION — PREMIUM CARD
+   ============================================================ */
+.venue {
+  background: linear-gradient(175deg, var(--ivory-warm) 0%, var(--parchment) 60%, var(--cream) 100%);
+  padding-block: var(--section-pad);
+}
+.venue-name { font-size: clamp(1.5rem, 3.5vw, 2rem); color: #2a1f00; letter-spacing: -.02em; }
+.venue-details {
+  background: linear-gradient(160deg, #ffffff 0%, var(--ivory-warm) 100%);
+  border: 1px solid rgba(212,175,55,.2);
+  border-radius: 20px;
+  box-shadow: var(--shadow-card-lux);
+  padding: clamp(1.8rem, 4vw, 2.4rem);
+  position: relative;
+  overflow: hidden;
+}
+.venue-details::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold-rich), var(--gold-light), var(--gold-rich), transparent);
+}
+.venue-details p { color: #5a4e38; line-height: 1.85; }
+.venue-details strong { color: var(--gold-rich); }
+.venue-phone-link {
+  color: inherit;
+  text-decoration: none;
+  display: inline-block;
+  transition: color 0.3s ease, opacity 0.3s ease;
+  cursor: pointer;
+}
+.venue-phone-link:hover,
+.venue-phone-link:focus-visible {
+  color: var(--gold-rich);
+  text-decoration: none;
+}
+.venue-map {
+  border-radius: 20px;
+  border: 2px solid rgba(212,175,55,.22);
+  box-shadow: var(--shadow-card-lux), 0 0 0 4px rgba(212,175,55,.08);
+  overflow: hidden;
+}
+.venue-map iframe { border-radius: 18px; }
+.btn-directions {
+  padding: .85rem 2rem;
+  font-size: .95rem;
+  font-weight: 700;
+  letter-spacing: .05em;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, var(--gold-rich) 0%, var(--gold-warm) 55%, var(--gold-rich) 110%);
+  background-size: 200% auto;
+  box-shadow: 0 4px 18px rgba(212,175,55,.4), 0 1px 0 rgba(255,255,255,.2) inset;
+  transition: transform .35s cubic-bezier(.34,1.56,.64,1), box-shadow .35s ease, background-position .6s ease;
+  position: relative;
+  overflow: hidden;
+}
+.btn-directions::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.25) 50%, transparent 70%);
+  transform: translateX(-100%);
+  transition: transform .5s ease;
+}
+.btn-directions:hover::after { transform: translateX(100%); }
+.btn-directions:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 8px 28px rgba(212,175,55,.55);
+  background-position: right center;
+}
+.btn-directions:active { transform: translateY(-1px) scale(.98); }
+
+@media (max-width: 768px) {
+  .venue-name {
+    font-size: 1.9rem;
+  }
+
+  .venue-details p {
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+}
+
+/* ============================================================
+   10. ROCKY SECTION — PREMIUM PET CARD
+   ============================================================ */
+.rocky-section {
+  background: linear-gradient(175deg, var(--cream) 0%, var(--parchment) 55%, var(--ivory-warm) 100%);
+  padding-block: var(--section-pad) calc(var(--section-pad) * .8);
+}
+.rocky-section .section-title.rocky-heading { color: #2a1f00; }
+.rocky-paw-decor { font-size: 1.3rem; opacity: .07; }
+.rocky-photo-new {
+  /* Square with large rounded corners — no circular frame */
+  border-radius: 24px;
+  width: clamp(300px, 42vw, 420px);
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center top;
+  border: 2px solid rgba(212,175,55,.38);
+  box-shadow:
+    0 6px 28px rgba(212,175,55,.22),
+    0 12px 40px rgba(0,0,0,.09);
+  display: block;
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+.rocky-photo-new:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow:
+    0 10px 40px rgba(212,175,55,.32),
+    0 18px 52px rgba(0,0,0,.12);
+}
+.rocky-message-card {
+  background: linear-gradient(160deg, #ffffff 0%, var(--ivory-warm) 100%);
+  border: 1px solid rgba(212,175,55,.2);
+  border-radius: 24px;
+  box-shadow: var(--shadow-card-lux);
+  position: relative;
+  overflow: hidden;
+}
+.rocky-message-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold-rich), var(--gold-light), var(--gold-rich), transparent);
+}
+.rocky-message-ornament { color: var(--gold-warm); letter-spacing: 8px; opacity: .6; }
+.rocky-line-1 { color: var(--gold-rich); }
+.rocky-line-2, .rocky-line-3 { color: #5a4e38; }
+.rocky-sign { color: #6a5c40; }
+.rocky-sign-name { color: var(--gold-rich); }
+.rocky-message-divider { background: linear-gradient(90deg, transparent, var(--gold-rich), transparent); }
+
+/* ============================================================
+   11. LUCKY SECTION — PREMIUM PET CARD
+   ============================================================ */
+.lucky-section {
+  background: linear-gradient(170deg, var(--parchment) 0%, var(--cream) 55%, var(--ivory-warm) 100%);
+  padding-block: var(--section-pad) calc(var(--section-pad) * .8);
+}
+.lucky-paw-decor { font-size: 1.3rem; opacity: .07; }
+.lucky-photo-new {
+  /* Square with large rounded corners — no circular frame */
+  border-radius: 24px;
+  width: clamp(300px, 42vw, 420px);
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center top;
+  border: 2px solid rgba(212,175,55,.38);
+  box-shadow:
+    0 6px 28px rgba(212,175,55,.22),
+    0 12px 40px rgba(0,0,0,.09);
+  display: block;
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+.lucky-photo-new:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow:
+    0 10px 40px rgba(212,175,55,.32),
+    0 18px 52px rgba(0,0,0,.12);
+}
+.lucky-message-card {
+  background: linear-gradient(160deg, #ffffff 0%, var(--ivory-warm) 100%);
+  border: 1px solid rgba(212,175,55,.2);
+  border-radius: 24px;
+  box-shadow: var(--shadow-card-lux);
+  position: relative;
+  overflow: hidden;
+}
+.lucky-message-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold-rich), var(--gold-light), var(--gold-rich), transparent);
+}
+.lucky-message-ornament { color: var(--gold-warm); letter-spacing: 8px; opacity: .6; }
+.lucky-line-1 { color: var(--gold-rich); }
+.lucky-line-2, .lucky-line-3 { color: #5a4e38; }
+.lucky-sign { color: #6a5c40; }
+.lucky-sign-name { color: var(--gold-rich); }
+.lucky-message-divider { background: linear-gradient(90deg, transparent, var(--gold-rich), transparent); }
+
+/* ============================================================
+   12. FOOTER — WARM PREMIUM DARK
+   ============================================================ */
+.footer {
+  background: linear-gradient(160deg, #1e1a0f 0%, #2c2510 55%, #1a1508 100%);
+  padding: clamp(4rem, 8vw, 6rem) var(--space-5) clamp(2.5rem, 5vw, 3.5rem);
+  position: relative;
+  overflow: hidden;
+}
+.footer::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, var(--gold-rich) 20%, var(--gold-light) 50%, var(--gold-rich) 80%, transparent 100%);
+}
+.footer::after {
+  content: '';
+  position: absolute;
+  top: -80px; left: 50%;
+  transform: translateX(-50%);
+  width: 600px; height: 200px;
+  background: radial-gradient(ellipse, rgba(212,175,55,.09) 0%, transparent 70%);
+  pointer-events: none;
+}
+.footer-content { position: relative; z-index: 1; }
+.footer-couple-name {
+  font-size: clamp(1.3rem, 4.5vw, 2.2rem);
+  letter-spacing: -.01em;
+  margin-bottom: var(--space-3);
+  white-space: nowrap;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+.footer-heart {
+  display: inline-block;
+  margin-inline: 0.8rem;
+  color: var(--gold-warm);
+}
+.footer-name {
+  background: linear-gradient(135deg, var(--gold-warm) 0%, var(--gold-light) 40%, var(--gold-rich) 70%, var(--gold-warm) 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 6s linear infinite;
+}
+.footer-date { color: var(--gold-warm); font-size: clamp(.95rem, 2vw, 1.1rem); font-weight: 600; letter-spacing: .04em; }
+.footer-message { color: rgba(255,248,220,.65); font-family: var(--font-serif-alt); font-style: italic; font-size: clamp(1rem, 2vw, 1.15rem); }
+.footer-divider { width: 80px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold-warm), transparent); margin: var(--space-5) auto; }
+.footer-credit { color: rgba(255,240,180,.28); font-size: clamp(.72rem, 1.4vw, .82rem); letter-spacing: .04em; }
+
+/* ============================================================
+   13. RESPONSIVE OVERRIDES
+   ============================================================ */
+@media (max-width: 900px) {
+  .couple-photo-wrapper { width: clamp(210px, 33vw, 280px); height: clamp(265px, 42vw, 350px); }
+  .couple-romantic-quote { padding-inline: 1rem; }
+}
+@media (max-width: 768px) {
+  .hero-title { font-size: clamp(2.2rem, 9vw, 3.5rem); }
+  .name-separator { font-size: clamp(1.6rem, 6vw, 2.4rem); }
+  .countdown {
+    overflow-x: hidden;
+    padding-inline: 0.75rem;
+  }
+  .countdown-timer {
+    width: min(100%, 420px);
+    margin-top: clamp(1.6rem, 4vw, 2.5rem);
+    gap: clamp(.45rem, 2vw, .8rem);
+    justify-content: center;
+    align-items: stretch;
+  }
+  .countdown-box {
+    min-width: 0;
+    width: clamp(58px, 18vw, 82px);
+    flex: 0 0 clamp(58px, 18vw, 82px);
+    aspect-ratio: 1 / 1.08;
+    padding: .7rem .45rem;
+    border-radius: 16px;
+  }
+  .countdown-number {
+    font-size: clamp(1.05rem, 4.3vw, 1.65rem);
+    line-height: 1.05;
+  }
+  .countdown-label {
+    font-size: clamp(0.42rem, 1.7vw, 0.58rem);
+    line-height: 1.2;
+    letter-spacing: .08em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .countdown-separator {
+    display: none;
+  }
+  .rocky-photo-new, .lucky-photo-new { width: clamp(240px, 80vw, 380px); height: auto; }
+  .welcome-card-left .welcome-card-image-wrapper {
+    margin-inline: auto;
+  }
+  .welcome-card-left .welcome-card-image {
+    transform: none;
+    object-position: 50% 56%;
+  }
+  .welcome-card-left:hover .welcome-card-image {
+    transform: scale(1.04);
+  }
+}
+@media (max-width: 480px) {
+  .hero-content { padding-top: 0; padding-bottom: 1.2rem; }
+  .hero-title { font-size: clamp(1.9rem, 10vw, 2.8rem); }
+  .countdown-box {
+    width: clamp(54px, 16.5vw, 70px);
+    flex: 0 0 clamp(54px, 16.5vw, 70px);
+    aspect-ratio: 1 / 1.08;
+    padding: .6rem .35rem;
+    border-radius: 14px;
+  }
+  .countdown-number { font-size: clamp(.95rem, 4.4vw, 1.4rem); }
+  .countdown-label { font-size: clamp(0.38rem, 1.5vw, 0.5rem); }
+  .couple-photo-wrapper { width: clamp(200px, 76vw, 260px); height: clamp(255px, 96vw, 330px); }
+  .couple-card { padding: 2.35rem 1.1rem 1.6rem; overflow: visible; }
+  .welcome-card { padding: 1.4rem 1.2rem; }
+  .rocky-photo-new, .lucky-photo-new { width: min(92vw, 340px); height: auto; }
+  .btn-open-invitation { padding: .9rem 2rem; font-size: .9rem; }
+  .btn-directions { padding: .7rem 1.6rem; font-size: .88rem; }
+  .section-title-wrapper { margin-bottom: 1.5rem; }
+  .welcome .section-title-wrapper { margin-bottom: 1.75rem; }
+  .couple-quote-header { margin-bottom: 1rem; }
+  .couple-grid { margin-top: .6rem; gap: var(--space-5); }
+  .couple-divider { margin: .2rem 0; gap: .1rem; }
+  .divider-floral-container { gap: .25rem; }
+  .divider-line { max-width: 18px; }
+  .divider-ampersand { font-size: 1rem; }
+  .family-grid { margin-top: 1rem; gap: var(--space-6); }
+  .family-header { margin-bottom: var(--space-4); }
+  .footer-couple-name {
+    font-size: clamp(0.9rem, 4.5vw, 1.45rem);
+  }
+}
+
+/* ============================================================
+   14. SCROLL MARGIN — Fix sticky header overlap
+   ============================================================ */
+#hero,
+#welcome,
+#couple,
+#countdown,
+#events,
+#venue,
+#rocky,
+#lucky {
+  scroll-margin-top: 72px;
+}
+
+/* ============================================================
+   15. SECTION TRANSITION — smooth alternating warmth
+   ============================================================ */
+
+/* Subtle section separator via box-shadow on each section */
+.welcome,
+.couple,
+.countdown,
+.events,
+.venue,
+.rocky-section,
+.lucky-section {
+  position: relative;
+}
+
+/* Add a soft top glow line between sections */
+.welcome::before,
+.couple::before,
+.countdown::before,
+.events::before,
+.venue::before,
+.rocky-section::before,
+.lucky-section::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 10%; right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212,175,55,.18), transparent);
+  pointer-events: none;
+}
+
+/* ============================================================
+   16. MISC POLISH — Focus rings, selection colour
+   ============================================================ */
+::selection {
+  background: rgba(212,175,55,.22);
+  color: #2a1f00;
+}
+
+::-moz-selection {
+  background: rgba(212,175,55,.22);
+  color: #2a1f00;
+}
+
+/* Smooth number flip on countdown */
+.countdown-number {
+  display: block;
+  transition: transform .2s ease, opacity .2s ease;
+  will-change: transform, opacity;
+}
+
+/* Photo Presentation & Individual Framing: Cloud Dissolve Masking */
+.couple-photo {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 0 !important;
+  object-fit: cover;
+  filter: contrast(1.04) brightness(1.03) saturate(1.04);
+  transition: transform 0.6s var(--ease-out);
+
+  /* CSS Masking for gradual cloud dissolve: solid top/mid, dissolving bottom & soft edges */
+  -webkit-mask-image:
+    linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 52%, rgba(0,0,0,0.75) 75%, rgba(0,0,0,0) 95%),
+    radial-gradient(ellipse 92% 90% at 50% 45%, rgba(0,0,0,1) 65%, rgba(0,0,0,0) 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 52%, rgba(0,0,0,0.75) 75%, rgba(0,0,0,0) 95%),
+    radial-gradient(ellipse 92% 90% at 50% 45%, rgba(0,0,0,1) 65%, rgba(0,0,0,0) 100%);
+  mask-composite: intersect;
+}
+
+/* Individual object-position adjustments for face & shoulder visibility */
+.couple-card-bride .couple-photo {
+  object-position: 50% 8%;
+}
+
+.couple-card-groom .couple-photo {
+  object-position: 50% 5%;
+}
+
+/* Rocky/Lucky photo wrap — centered square card */
+.rocky-photo-wrap,
+.lucky-photo-wrap {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+/* Typewriter cursor — warmer gold */
+.typewriter-cursor {
+  background: var(--gold-rich);
+}
+
+/* Fix Kannada footer couple-name top clipping issues */
+html[data-language="kn"] .footer-couple-name,
+html[lang="kn"] .footer-couple-name {
+  font-family: var(--font-kannada), var(--font-primary) !important;
+  line-height: 1.8 !important;
+  padding-top: 0.6rem !important;
+  padding-bottom: 0.4rem !important;
+  overflow: visible !important;
+  height: auto !important;
+  min-height: auto !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+html[data-language="kn"] .footer-name,
+html[lang="kn"] .footer-name {
+  display: inline-block !important;
+  vertical-align: middle !important;
+  padding-top: 0.25em !important;
+  padding-bottom: 0.25em !important;
+  overflow: visible !important;
+  line-height: 1.6 !important;
+}
+html[data-language="kn"] .footer-heart,
+html[lang="kn"] .footer-heart {
+  display: inline-block !important;
+  vertical-align: middle !important;
+}
+
+/* ============================================================
+   ROYAL INDIAN WEDDING DATE CENTERPIECE — Luxury Editorial Design
+   ============================================================ */
+
+/* ── Refined container — eliminates oversized widget appearance & empty space ── */
+.scratch-card-container {
+  width: 100% !important;
+  max-width: 420px !important;
+  height: 205px !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba(197, 158, 71, 0.42) !important;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.04),
+    0 10px 28px -6px rgba(45, 20, 5, 0.12),
+    0 2px 8px rgba(184, 137, 42, 0.08) !important;
+  background: radial-gradient(ellipse at 50% 40%, #FFFDF7 0%, #FAF4E2 60%, #F1E5C6 100%) !important;
+}
+
+.scratch-card-container::before {
+  border-radius: 12px !important;
+  opacity: 0.6 !important;
+}
+
+/* ── Warm Ivory / Champagne stationery card background ── */
+.scratch-revealed-content {
+  position: absolute !important;
+  inset: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: center !important;
+  padding: 16px 20px !important;
+  background:
+    radial-gradient(ellipse 75% 65% at 50% 50%, rgba(255, 253, 247, 0.99) 0%, rgba(250, 244, 228, 0.96) 62%, rgba(243, 233, 209, 0.94) 100%),
+    repeating-linear-gradient(45deg, rgba(184, 137, 42, 0.012) 0px, rgba(184, 137, 42, 0.012) 1px, transparent 1px, transparent 4px) !important;
+  box-shadow:
+    inset 0 0 24px rgba(184, 137, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+  border-radius: 12px !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+/* ── Hide all previous oversized frames, double borders, corner brackets, and crown/medallions ── */
+.scratch-revealed-content::before,
+.scratch-revealed-content::after,
+.corner-ornament,
+.royal-crown-motif,
+.crown-svg,
+.royal-date-emblem,
+.emblem-ornament-ring,
+.emblem-inner,
+.emblem-month,
+.emblem-day,
+.emblem-dots,
+.emblem-dot,
+.emblem-glow,
+.emblem-shine,
+.emblem-crown,
+.royal-date-divider,
+.location-ornament,
+.hero-location {
+  display: none !important;
+}
+
+/* ── Whisper-thin single stationery border frame ── */
+.stationery-frame {
+  position: absolute;
+  inset: 8px;
+  border: 0.75px solid rgba(197, 158, 71, 0.28);
+  border-radius: 8px;
+  pointer-events: none;
+  z-index: 1;
+  box-shadow: inset 0 0 12px rgba(212, 175, 55, 0.03);
+}
+
+.stationery-frame::before,
+.stationery-frame::after {
+  content: '';
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-color: rgba(184, 137, 42, 0.40);
+  border-style: solid;
+  pointer-events: none;
+}
+
+.stationery-frame::before {
+  top: 3px;
+  left: 3px;
+  border-width: 0.75px 0 0 0.75px;
+}
+
+.stationery-frame::after {
+  bottom: 3px;
+  right: 3px;
+  border-width: 0 0.75px 0.75px 0;
+}
+
+/* ── Centerpiece container ── */
+.royal-date-centerpiece {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto;
+  opacity: 0;
+  transform: translateY(6px);
+  will-change: opacity, transform;
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scratch-revealed-content.revealed .royal-date-centerpiece {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Symmetrical Indian ornamental dividers (top & bottom) ── */
+.date-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transform: scaleX(0.75);
+  will-change: opacity, transform;
+  transition: opacity 0.75s ease, transform 0.75s ease;
+}
+
+.date-ornament-top {
+  margin-bottom: 5px;
+  transition-delay: 0.06s;
+}
+
+.date-ornament-bottom {
+  margin-top: 5px;
+  transition-delay: 0.32s;
+}
+
+.scratch-revealed-content.revealed .date-ornament {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.date-ornament-svg {
+  width: clamp(100px, 28vw, 140px);
+  height: 14px;
+  display: block;
+  filter: drop-shadow(0 1px 2px rgba(140, 106, 36, 0.16));
+}
+
+/* ── Month: Refined uppercase serif typography ── */
+.date-month-label {
+  font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif !important;
+  font-weight: 500 !important;
+  font-size: clamp(0.72rem, 2.2vw, 0.88rem) !important;
+  letter-spacing: 0.36em !important;
+  text-transform: uppercase !important;
+  line-height: 1.1 !important;
+  color: #8C6A24 !important;
+  background: linear-gradient(135deg, #7C5C1D 0%, #B8923A 40%, #E2C272 70%, #8C6A24 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-top: 0 !important;
+  margin-bottom: 1px !important;
+  padding-left: 0.36em; /* Optical centering compensation for letter-spacing */
+  text-shadow: 0 1px 2px rgba(100, 70, 15, 0.08);
+  opacity: 0;
+  transform: translateY(4px);
+  will-change: opacity, transform;
+  transition: opacity 0.7s ease 0.14s, transform 0.7s ease 0.14s;
+}
+
+.scratch-revealed-content.revealed .date-month-label {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Day: Dominant focal point in high-contrast luxury serif ── */
+.date-day-display {
+  font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 700 !important;
+  font-size: clamp(4.2rem, 13vw, 5.2rem) !important;
+  line-height: 0.86 !important;
+  letter-spacing: -0.02em !important;
+  color: #7A5515 !important;
+  background: linear-gradient(165deg, #6B4A0E 0%, #B58A2D 25%, #E8CE84 48%, #C1993D 72%, #755112 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 5px rgba(95, 65, 12, 0.18));
+  margin: 1px 0 2px 0 !important;
+  user-select: none;
+  opacity: 0;
+  transform: scale(0.93) translateY(4px);
+  will-change: opacity, transform;
+  transition: opacity 0.8s cubic-bezier(0.2, 0.8, 0.3, 1) 0.20s, transform 0.8s cubic-bezier(0.2, 0.8, 0.3, 1) 0.20s;
+}
+
+.scratch-revealed-content.revealed .date-day-display {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+/* ── Year: Smaller, widely spaced gold lettering beneath 28 ── */
+.scratch-revealed-content .hero-date {
+  font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif !important;
+  font-weight: 500 !important;
+  font-size: clamp(0.92rem, 2.5vw, 1.1rem) !important;
+  letter-spacing: 0.42em !important;
+  line-height: 1.1 !important;
+  color: #8C6A24 !important;
+  background: linear-gradient(135deg, #7C5C1D 0%, #B8923A 40%, #E2C272 70%, #8C6A24 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-top: 1px !important;
+  margin-bottom: 0 !important;
+  padding-left: 0.42em; /* Optical centering compensation for letter-spacing */
+  text-shadow: 0 1px 2px rgba(100, 70, 15, 0.08);
+  opacity: 0;
+  transform: translateY(4px);
+  will-change: opacity, transform;
+  transition: opacity 0.7s ease 0.26s, transform 0.7s ease 0.26s;
+  animation: none !important;
+}
+
+.scratch-revealed-content.revealed .hero-date {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Responsive adjustments for mobile ── */
+@media (max-width: 520px) {
+  .scratch-card-container {
+    height: 215px !important;
+  }
+
+  .stationery-frame {
+    inset: 8px !important;
+    border-radius: 8px !important;
+  }
+
+  .date-day-display {
+    font-size: clamp(3.6rem, 15vw, 4.4rem) !important;
+  }
+
+  .date-month-label {
+    font-size: clamp(0.68rem, 2.5vw, 0.78rem) !important;
+    letter-spacing: 0.30em !important;
+    padding-left: 0.30em !important;
+  }
+
+  .scratch-revealed-content .hero-date {
+    font-size: clamp(0.85rem, 3.2vw, 0.98rem) !important;
+    letter-spacing: 0.35em !important;
+    padding-left: 0.35em !important;
+  }
+
+  .date-ornament-svg {
+    width: clamp(90px, 32vw, 120px) !important;
+    height: 12px !important;
+  }
+
+  .date-ornament-top {
+    margin-bottom: 3px !important;
+  }
+
+  .date-ornament-bottom {
+    margin-top: 4px !important;
+  }
+}
+
+@media (max-width: 360px) {
+  .scratch-card-container {
+    height: 198px !important;
+  }
+
+  .stationery-frame {
+    inset: 6px !important;
+  }
+
+  .date-day-display {
+    font-size: 3.1rem !important;
+  }
+
+  .date-month-label {
+    font-size: 0.64rem !important;
+    letter-spacing: 0.24em !important;
+    padding-left: 0.24em !important;
+  }
+
+  .scratch-revealed-content .hero-date {
+    font-size: 0.8rem !important;
+    letter-spacing: 0.28em !important;
+    padding-left: 0.28em !important;
+  }
+
+  .date-ornament-svg {
+    width: 86px !important;
+    height: 10px !important;
+  }
+}
+
+/* ── Accessibility & Reduced Motion ── */
+@media (prefers-reduced-motion: reduce) {
+  .royal-date-centerpiece,
+  .date-ornament,
+  .date-month-label,
+  .date-day-display,
+  .scratch-revealed-content .hero-date {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ── Hide Open Invitation button, bottom rule, & scroll indicator on all screens (desktop & mobile) ── */
+.btn-open-invitation,
+.hero-bottom-rule,
+.scroll-indicator {
+  display: none !important;
+}
+
+
+

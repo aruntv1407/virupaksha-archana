@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-labelledby="title desc">
+  <title id="title">Groom portrait placeholder</title>
+  <desc id="desc">Elegant monogram style portrait placeholder for the groom</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff9ed"/>
+      <stop offset="100%" stop-color="#eadab0"/>
+    </linearGradient>
+    <linearGradient id="frame" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9c7d28"/>
+      <stop offset="100%" stop-color="#d8b84f"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" rx="80" fill="url(#bg)"/>
+  <circle cx="400" cy="300" r="165" fill="none" stroke="url(#frame)" stroke-width="14"/>
+  <circle cx="400" cy="300" r="125" fill="#fffdf8" stroke="#d7b45a" stroke-width="4"/>
+  <path d="M305 285c0-52 43-95 95-95h0c52 0 95 43 95 95v26c0 25-20 45-45 45h-100c-25 0-45-20-45-45z" fill="#3e3c42"/>
+  <path d="M345 350c16 19 34 30 55 30s39-11 55-30" fill="none" stroke="#3e3c42" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="372" cy="300" r="7" fill="#2f2d33"/>
+  <circle cx="428" cy="300" r="7" fill="#2f2d33"/>
+  <path d="M390 318c8 8 12 8 20 0" fill="none" stroke="#8c7460" stroke-width="6" stroke-linecap="round"/>
+  <path d="M355 410h90l-22 52h-46z" fill="#7a5c25"/>
+  <path d="M400 410l-18-18h36z" fill="#dac06a"/>
+  <text x="400" y="580" text-anchor="middle" font-family="Georgia, serif" font-size="84" fill="#7a5c25" letter-spacing="6">GROOM</text>
+  <text x="400" y="635" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" fill="#7d6a4a" letter-spacing="4">PORTRAIT PLACEHOLDER</text>
+</svg>

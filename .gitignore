@@ -1,0 +1,16 @@
+*.log
+.DS_Store
+Thumbs.db
+
+.vscode/
+.idea/
+node_modules/
+dist/
+build/
+.vercel/
+.netlify/
+coverage/
+
+*.tmp
+*.swp
+*.swo
