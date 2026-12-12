@@ -974,6 +974,11 @@ h2.section-title {
 .welcome-card-left:hover .welcome-card-image {
   transform: translateX(-3%) scale(1.12);
 }
+.welcome-card-right .welcome-card-image {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center;
+}
 .welcome-card h3 {
   font-size: clamp(1.25rem, 3vw, 1.5rem);
   color: var(--gold-rich);

@@ -127,7 +127,7 @@ const translations = {
         footerGroomName: 'Virupaksha P C',
         footerDate: 'December 28, 2026',
         footerMessage: 'With Love and Gratitude',
-        footerCredit: 'Made with Love by the Bride’s Brother ♡'
+        footerCredit: 'Made with Love by the Bride’s Brother Arun ♡'
     }
 };
 
