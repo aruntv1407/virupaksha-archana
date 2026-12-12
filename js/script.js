@@ -1329,7 +1329,7 @@ if (isMobileDevice()) {
 
 // Share functionality
 function shareContent() {
-    const shareUrl = 'https://archana-virupaksha.vercel.app/';
+    const shareUrl = 'https://virupaksha-archana.vercel.app/';
     const shareText = activeLanguage === 'kn'
         ? 'ಪ್ರೀತಿ ಮತ್ತು ಸಂತೋಷದಿಂದ, ಡಿಸೆಂಬರ್ 28, 2026 ರಂದು ನಡೆಯಲಿರುವ ಅರ್ಚನಾ ಮತ್ತು ವಿರುಪಾಕ್ಷರ ವಿವಾಹ ಮಹೋತ್ಸವಕ್ಕೆ ನಿಮ್ಮನ್ನು ಹೃತ್ಪೂರ್ವಕವಾಗಿ ಆಹ್ವಾನಿಸುತ್ತಿದ್ದೇವೆ. ಬಂದು ನವದಂಪತಿಗಳನ್ನು ಆಶೀರ್ವದಿಸಿ!'
         : 'With love and joy, we invite you to celebrate the wedding of Archana and Virupaksha on Monday, 28 December 2026 (12:32 PM onwards). Join us and bless the couple on their special day!';
