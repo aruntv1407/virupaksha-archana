@@ -694,7 +694,19 @@ function initScratchCard() {
         const fontSize = Math.max(13, Math.min(w * 0.05, 19));
         ctx.font = `600 ${fontSize}px 'Noto Serif Kannada', serif`;
         ctx.letterSpacing = '0px';
-        ctx.fillText(translations[activeLanguage].scratchTitle, w / 2, h / 2);
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'alphabetic';
+        const scratchTitle = translations[activeLanguage].scratchTitle;
+        const textMetrics = ctx.measureText(scratchTitle);
+        const textLeft = textMetrics.actualBoundingBoxLeft || 0;
+        const textRight = textMetrics.actualBoundingBoxRight || textMetrics.width;
+        const textAscent = textMetrics.actualBoundingBoxAscent || fontSize;
+        const textDescent = textMetrics.actualBoundingBoxDescent || 0;
+        ctx.fillText(
+            scratchTitle,
+            w / 2 + (textLeft - textRight) / 2,
+            h / 2 + (textAscent - textDescent) / 2
+        );
 
         // Small ornament line below (symmetrical around center)
         ctx.shadowBlur = 0;
