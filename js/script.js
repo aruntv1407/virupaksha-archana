@@ -22,8 +22,7 @@ const translations = {
         heroSeparator: 'ಜೊತೆ',
         heroDate: '2026',
         dateMonth: 'ಡಿಸೆಂಬರ್',
-        scratchTitle: 'ತಿಳಿಯಲು ಸ್ಕ್ರಾಚ್ ಮಾಡಿ',
-        scratchSubtitle: 'ನಮ್ಮ ವಿಶೇಷ ದಿನ',
+        scratchTitle: 'ಸ್ಕ್ರಾಚ್ ಮಾಡಿ',
         heroLocation: '',
         openInvitation: '✨ ಆಹ್ವಾನವನ್ನು ತೆರೆಯಿರಿ',
         scrollText: 'ಅನ್ವೇಷಿಸಲು ಕೆಳಗೆ ಸ್ಕ್ರೋಲ್ ಮಾಡಿ',
@@ -85,8 +84,7 @@ const translations = {
         heroSeparator: 'with',
         heroDate: '2026',
         dateMonth: 'DECEMBER',
-        scratchTitle: 'Scratch to Reveal',
-        scratchSubtitle: 'OUR SPECIAL DAY',
+        scratchTitle: 'ಸ್ಕ್ರಾಚ್ ಮಾಡಿ',
         heroLocation: '',
         openInvitation: '✨ Open Invitation',
         scrollText: 'Scroll to Explore',
@@ -689,32 +687,19 @@ function initScratchCard() {
         ctx.moveTo(w / 2 - lineW, lineY); ctx.lineTo(w / 2 + lineW, lineY);
         ctx.stroke();
 
-        // Main invitation text
-        const scratchCopy = translations[activeLanguage] || translations[DEFAULT_LANGUAGE];
-        const isKannada = activeLanguage === 'kn';
+        // Main invitation text — centered horizontally and vertically
         ctx.shadowColor = 'rgba(120,80,0,0.5)';
         ctx.shadowBlur = 6;
         ctx.fillStyle = 'rgba(255,252,200,0.97)';
-        const fontSize = Math.max(11, Math.min(w * 0.042, 17));
-        ctx.font = isKannada
-            ? `600 ${fontSize}px 'Noto Serif Kannada', serif`
-            : `600 ${fontSize}px 'Cormorant Garamond', 'Playfair Display', serif`;
+        const fontSize = Math.max(13, Math.min(w * 0.05, 19));
+        ctx.font = `600 ${fontSize}px 'Noto Serif Kannada', serif`;
         ctx.letterSpacing = '0px';
-        ctx.fillText(scratchCopy.scratchTitle, w / 2, h * 0.46);
+        ctx.fillText('ಸ್ಕ್ರಾಚ್ ಮಾಡಿ', w / 2, h / 2);
 
-        // Subtitle
-        ctx.shadowBlur = 3;
-        ctx.fillStyle = 'rgba(255,252,200,0.72)';
-        const subSize = Math.max(8, Math.min(w * 0.026, 11));
-        ctx.font = isKannada
-            ? `500 ${Math.max(10, subSize)}px 'Noto Serif Kannada', serif`
-            : `400 ${subSize}px 'Montserrat', sans-serif`;
-        ctx.letterSpacing = isKannada ? '0px' : '2px';
-        ctx.fillText(scratchCopy.scratchSubtitle, w / 2, h * 0.62);
-
-        // Small ornament line below
+        // Small ornament line below (symmetrical around center)
+        ctx.shadowBlur = 0;
         ctx.beginPath();
-        ctx.moveTo(w / 2 - lineW * 0.7, h * 0.76); ctx.lineTo(w / 2 + lineW * 0.7, h * 0.76);
+        ctx.moveTo(w / 2 - lineW * 0.7, h * 0.72); ctx.lineTo(w / 2 + lineW * 0.7, h * 0.72);
         ctx.stroke();
 
         ctx.restore();
