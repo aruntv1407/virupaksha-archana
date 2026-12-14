@@ -22,7 +22,7 @@ const translations = {
         heroSeparator: 'ಜೊತೆ',
         heroDate: '2026',
         dateMonth: 'ಡಿಸೆಂಬರ್',
-        scratchTitle: 'ಸ್ಕ್ರಾಚ್ ಮಾಡಿ',
+        scratchTitle: 'ಸ್ಕ್ರ್ಯಾಚ್ ಮಾಡಿ',
         heroLocation: '',
         openInvitation: '✨ ಆಹ್ವಾನವನ್ನು ತೆರೆಯಿರಿ',
         scrollText: 'ಅನ್ವೇಷಿಸಲು ಕೆಳಗೆ ಸ್ಕ್ರೋಲ್ ಮಾಡಿ',
@@ -84,7 +84,7 @@ const translations = {
         heroSeparator: 'with',
         heroDate: '2026',
         dateMonth: 'DECEMBER',
-        scratchTitle: 'ಸ್ಕ್ರಾಚ್ ಮಾಡಿ',
+        scratchTitle: 'Scratch Here',
         heroLocation: '',
         openInvitation: '✨ Open Invitation',
         scrollText: 'Scroll to Explore',
@@ -694,7 +694,7 @@ function initScratchCard() {
         const fontSize = Math.max(13, Math.min(w * 0.05, 19));
         ctx.font = `600 ${fontSize}px 'Noto Serif Kannada', serif`;
         ctx.letterSpacing = '0px';
-        ctx.fillText('ಸ್ಕ್ರಾಚ್ ಮಾಡಿ', w / 2, h / 2);
+        ctx.fillText(translations[activeLanguage].scratchTitle, w / 2, h / 2);
 
         // Small ornament line below (symmetrical around center)
         ctx.shadowBlur = 0;
@@ -744,10 +744,20 @@ function initScratchCard() {
     let hasScratched = false;
 
     window.__redrawScratchFoil = () => {
-        if (revealed || hasScratched) return;
+        if (revealed) return;
         const rect = container.getBoundingClientRect();
         if (rect.width > 0 && rect.height > 0) {
+            const scratchedMask = hasScratched
+                ? ctx.getImageData(0, 0, canvas.width, canvas.height)
+                : null;
             drawGoldFoil(rect.width, rect.height);
+            if (scratchedMask) {
+                const foil = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                for (let i = 3; i < foil.data.length; i += 4) {
+                    foil.data[i] = Math.min(foil.data[i], scratchedMask.data[i]);
+                }
+                ctx.putImageData(foil, 0, 0);
+            }
         }
     };
 
