@@ -43,9 +43,13 @@
     /* ── Update the visible music control button ── */
     const updateControl = function () {
       const playing = !audio.paused;
+      const isKannada = getActiveLanguage() === 'kn';
+      const label = isKannada
+        ? (playing ? 'ಹಿನ್ನೆಲೆ ಸಂಗೀತವನ್ನು ನಿಲ್ಲಿಸಿ' : 'ಹಿನ್ನೆಲೆ ಸಂಗೀತವನ್ನು ಪ್ಲೇ ಮಾಡಿ')
+        : (playing ? 'Pause background music' : 'Play background music');
       control.classList.toggle('is-playing', playing);
-      control.setAttribute('aria-label', playing ? 'Pause background music' : 'Play background music');
-      control.title = playing ? 'Pause background music' : 'Play background music';
+      control.setAttribute('aria-label', label);
+      control.title = label;
     };
 
     /* ── Show the music button as soon as the file is accessible ── */

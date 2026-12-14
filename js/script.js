@@ -21,6 +21,7 @@ const translations = {
         heroGroomName: 'ವಿರೂಪಾಕ್ಷ ಪಿ. ಸಿ.',
         heroSeparator: 'ಜೊತೆ',
         heroDate: '2026',
+        dateMonth: 'ಡಿಸೆಂಬರ್',
         heroLocation: '',
         openInvitation: '✨ ಆಹ್ವಾನವನ್ನು ತೆರೆಯಿರಿ',
         scrollText: 'ಅನ್ವೇಷಿಸಲು ಕೆಳಗೆ ಸ್ಕ್ರೋಲ್ ಮಾಡಿ',
@@ -68,7 +69,8 @@ const translations = {
         footerGroomName: 'ವಿರುಪಾಕ್ಷ ಪಿ. ಸಿ.',
         footerDate: 'ಡಿಸೆಂಬರ್ 28, 2026',
         footerMessage: 'ಪ್ರೀತಿ ಮತ್ತು ಕೃತಜ್ಞತೆಯೊಂದಿಗೆ',
-        footerCredit: 'ಈ ಮದುವೆಯ ಆಹ್ವಾನವನ್ನು ವಧುವಿನ ತಮ್ಮನಿಂದ ಪ್ರೀತಿಯಿಂದ ಮಾಡಲಾಗಿದೆ ♡'
+        footerCredit: 'ಈ ಮದುವೆಯ ಆಹ್ವಾನವನ್ನು ವಧುವಿನ ತಮ್ಮನಿಂದ ಪ್ರೀತಿಯಿಂದ ಮಾಡಲಾಗಿದೆ ♡',
+        musicLabel: 'ಸಂಗೀತ'
     },
     en: {
         pageTitle: 'Archana T. V. ♡ Virupaksha P. C.',
@@ -80,6 +82,7 @@ const translations = {
         heroGroomName: 'Virupaksha P C',
         heroSeparator: 'with',
         heroDate: '2026',
+        dateMonth: 'DECEMBER',
         heroLocation: '',
         openInvitation: '✨ Open Invitation',
         scrollText: 'Scroll to Explore',
@@ -127,7 +130,8 @@ const translations = {
         footerGroomName: 'Virupaksha P C',
         footerDate: 'December 28, 2026',
         footerMessage: 'With Love and Gratitude',
-        footerCredit: 'Made with Love by the Bride’s Brother Arun ♡'
+        footerCredit: 'Made with Love by the Bride’s Brother Arun ♡',
+        musicLabel: 'Music'
     }
 };
 
@@ -299,6 +303,7 @@ function applyLanguage(language, options = {}) {
     setText('.name-groom', copy.heroGroomName);
     setText('.name-separator', copy.heroSeparator);
     setHtml('#hero-date', copy.heroDate);
+    setText('#date-month-label', copy.dateMonth);
     setText('#hero-location', copy.heroLocation);
     setText('#open-invitation-text', copy.openInvitation);
     setText('#scroll-text', copy.scrollText);
@@ -352,6 +357,7 @@ function applyLanguage(language, options = {}) {
     setText('#footer-date', copy.footerDate);
     setText('#footer-message', copy.footerMessage);
     setText('#footer-credit', copy.footerCredit);
+    setText('#music-control-label', copy.musicLabel);
     updateLanguageSwitcher(chosenLanguage);
 
     if (options.persist !== false) {

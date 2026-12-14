@@ -32,7 +32,7 @@
   --font-primary: 'Playfair Display', serif;
   --font-secondary: 'Montserrat', sans-serif;
   --font-elegant: 'Cormorant Garamond', serif;
-  --font-kannada: 'Noto Serif Kannada', serif;
+  --font-kannada: 'Noto Serif Kannada', 'Noto Sans Kannada', 'Kannada Sangam MN', 'Kannada MN', 'Nirmala UI', 'Tunga', serif;
 
   /* ── Type scale (fluid) ── */
   --text-xs: clamp(0.7rem, 1.5vw, 0.8rem);

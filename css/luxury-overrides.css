@@ -2323,6 +2323,14 @@ html[lang="kn"] .footer-heart {
   transform: translateY(0);
 }
 
+html[data-language="kn"] .date-month-label,
+html[lang="kn"] .date-month-label {
+  font-family: var(--font-kannada), 'Cormorant Garamond', serif !important;
+  letter-spacing: 0.04em !important;
+  text-transform: none !important;
+  padding-left: 0;
+}
+
 /* ── Day: Dominant focal point in high-contrast luxury serif ── */
 .date-day-display {
   font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif !important;
