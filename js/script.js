@@ -171,6 +171,20 @@ function setHtml(selector, value) {
     }
 }
 
+function updateScratchCardText(language) {
+    const label = document.getElementById('scratch-card-kannada-label');
+    if (!label) return;
+
+    label.textContent = translations[language].scratchTitle;
+    label.hidden = language !== 'kn';
+
+    const canvas = document.getElementById('scratch-canvas');
+    if (canvas) {
+        const width = canvas.getBoundingClientRect().width;
+        label.style.fontSize = `${Math.max(13, Math.min(width * 0.05, 19))}px`;
+    }
+}
+
 function setCountdownLabels(language) {
     const labelMap = translations[language].countdownLabels;
     document.querySelectorAll('[data-countdown-label]').forEach((label) => {
@@ -360,6 +374,7 @@ function applyLanguage(language, options = {}) {
     setText('#footer-message', copy.footerMessage);
     setText('#footer-credit', copy.footerCredit);
     setText('#music-control-label', copy.musicLabel);
+    updateScratchCardText(chosenLanguage);
     updateLanguageSwitcher(chosenLanguage);
     if (typeof window.__redrawScratchFoil === 'function') {
         window.__redrawScratchFoil();
@@ -606,6 +621,7 @@ function initScratchCard() {
         canvas.style.width = rect.width + 'px';
         canvas.style.height = rect.height + 'px';
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        updateScratchCardText(activeLanguage);
         drawGoldFoil(rect.width, rect.height);
     }
 
@@ -694,19 +710,11 @@ function initScratchCard() {
         const fontSize = Math.max(13, Math.min(w * 0.05, 19));
         ctx.font = `600 ${fontSize}px 'Noto Serif Kannada', serif`;
         ctx.letterSpacing = '0px';
-        ctx.textAlign = 'left';
-        ctx.textBaseline = 'alphabetic';
-        const scratchTitle = translations[activeLanguage].scratchTitle;
-        const textMetrics = ctx.measureText(scratchTitle);
-        const textLeft = textMetrics.actualBoundingBoxLeft || 0;
-        const textRight = textMetrics.actualBoundingBoxRight || textMetrics.width;
-        const textAscent = textMetrics.actualBoundingBoxAscent || fontSize;
-        const textDescent = textMetrics.actualBoundingBoxDescent || 0;
-        ctx.fillText(
-            scratchTitle,
-            w / 2 + (textLeft - textRight) / 2,
-            h / 2 + (textAscent - textDescent) / 2
-        );
+        if (activeLanguage === 'en') {
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(translations[activeLanguage].scratchTitle, w / 2, h / 2);
+        }
 
         // Small ornament line below (symmetrical around center)
         ctx.shadowBlur = 0;
@@ -857,6 +865,11 @@ function initScratchCard() {
         if (revealed) return;
         revealed = true;
 
+        const label = document.getElementById('scratch-card-kannada-label');
+        if (label) {
+            label.style.transition = 'opacity 0.7s ease';
+            label.style.opacity = '0';
+        }
         canvas.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
         canvas.style.opacity = '0';
         canvas.style.transform = 'scale(1.04)';
