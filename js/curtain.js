@@ -409,7 +409,7 @@
   /* ── Retrieve active language ── */
   function getActiveLanguage() {
     try {
-      const stored = localStorage.getItem('wedding-invitation-language');
+      const stored = localStorage.getItem('wedding-invitation-language-v2');
       if (stored === 'en') return 'en';
       if (document.documentElement.lang === 'en') return 'en';
     } catch (e) {}

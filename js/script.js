@@ -7,7 +7,7 @@
 // LANGUAGE SUPPORT
 // ========================================
 
-const LANGUAGE_STORAGE_KEY = 'wedding-invitation-language';
+const LANGUAGE_STORAGE_KEY = 'wedding-invitation-language-v2';
 const DEFAULT_LANGUAGE = 'kn';
 
 const translations = {
@@ -22,6 +22,8 @@ const translations = {
         heroSeparator: 'ಜೊತೆ',
         heroDate: '2026',
         dateMonth: 'ಡಿಸೆಂಬರ್',
+        scratchTitle: 'ತಿಳಿಯಲು ಸ್ಕ್ರಾಚ್ ಮಾಡಿ',
+        scratchSubtitle: 'ನಮ್ಮ ವಿಶೇಷ ದಿನ',
         heroLocation: '',
         openInvitation: '✨ ಆಹ್ವಾನವನ್ನು ತೆರೆಯಿರಿ',
         scrollText: 'ಅನ್ವೇಷಿಸಲು ಕೆಳಗೆ ಸ್ಕ್ರೋಲ್ ಮಾಡಿ',
@@ -83,6 +85,8 @@ const translations = {
         heroSeparator: 'with',
         heroDate: '2026',
         dateMonth: 'DECEMBER',
+        scratchTitle: 'Scratch to Reveal',
+        scratchSubtitle: 'OUR SPECIAL DAY',
         heroLocation: '',
         openInvitation: '✨ Open Invitation',
         scrollText: 'Scroll to Explore',
@@ -359,6 +363,9 @@ function applyLanguage(language, options = {}) {
     setText('#footer-credit', copy.footerCredit);
     setText('#music-control-label', copy.musicLabel);
     updateLanguageSwitcher(chosenLanguage);
+    if (typeof window.__redrawScratchFoil === 'function') {
+        window.__redrawScratchFoil();
+    }
 
     if (options.persist !== false) {
         safeStoreLanguage(chosenLanguage);
@@ -683,20 +690,27 @@ function initScratchCard() {
         ctx.stroke();
 
         // Main invitation text
+        const scratchCopy = translations[activeLanguage] || translations[DEFAULT_LANGUAGE];
+        const isKannada = activeLanguage === 'kn';
         ctx.shadowColor = 'rgba(120,80,0,0.5)';
         ctx.shadowBlur = 6;
         ctx.fillStyle = 'rgba(255,252,200,0.97)';
         const fontSize = Math.max(11, Math.min(w * 0.042, 17));
-        ctx.font = `600 ${fontSize}px 'Cormorant Garamond', 'Playfair Display', serif`;
-        ctx.fillText('Scratch to Reveal', w / 2, h * 0.46);
+        ctx.font = isKannada
+            ? `600 ${fontSize}px 'Noto Serif Kannada', serif`
+            : `600 ${fontSize}px 'Cormorant Garamond', 'Playfair Display', serif`;
+        ctx.letterSpacing = '0px';
+        ctx.fillText(scratchCopy.scratchTitle, w / 2, h * 0.46);
 
         // Subtitle
         ctx.shadowBlur = 3;
         ctx.fillStyle = 'rgba(255,252,200,0.72)';
         const subSize = Math.max(8, Math.min(w * 0.026, 11));
-        ctx.font = `400 ${subSize}px 'Montserrat', sans-serif`;
-        ctx.letterSpacing = '2px';
-        ctx.fillText('OUR SPECIAL DAY', w / 2, h * 0.62);
+        ctx.font = isKannada
+            ? `500 ${Math.max(10, subSize)}px 'Noto Serif Kannada', serif`
+            : `400 ${subSize}px 'Montserrat', sans-serif`;
+        ctx.letterSpacing = isKannada ? '0px' : '2px';
+        ctx.fillText(scratchCopy.scratchSubtitle, w / 2, h * 0.62);
 
         // Small ornament line below
         ctx.beginPath();
@@ -742,6 +756,15 @@ function initScratchCard() {
     let lastX = 0, lastY = 0;
     let revealed = false;
     let lastCheckTime = 0;
+    let hasScratched = false;
+
+    window.__redrawScratchFoil = () => {
+        if (revealed || hasScratched) return;
+        const rect = container.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+            drawGoldFoil(rect.width, rect.height);
+        }
+    };
 
     function getPos(e) {
         const rect = canvas.getBoundingClientRect();
@@ -754,6 +777,7 @@ function initScratchCard() {
 
     function scratchAt(x, y) {
         if (revealed) return;
+        hasScratched = true;
         ctx.save();
         ctx.globalCompositeOperation = 'destination-out';
         // Balanced brush radius requiring ~2 short swipes/rubs
